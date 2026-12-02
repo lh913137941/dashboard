@@ -10,7 +10,7 @@
 | ------------------- | ------------------------------------------------------------------------------ |
 | 公共多仓 Dashboard  | <https://agent-ci-infra.github.io/dashboard/>                                  |
 | 单仓看板列表        | <https://agent-ci-infra.github.io/dashboard/boards/>                           |
-| DigitalMate 看板    | <https://agent-ci-infra.github.io/dashboard/boards/openJiuwen-ai/digitalmate/> |
+| DigitalMate 看板    | <https://lh913137941.github.io/dashboard/boards/openJiuwen-ai/digitalmate/> |
 | 单仓/私仓采集器说明 | [`single-repo/README.md`](single-repo/README.md)                               |
 | 单仓看板示例        | <https://agent-ci-infra.github.io/dashboard/single-repo/>                      |
 
