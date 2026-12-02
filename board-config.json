@@ -24,7 +24,7 @@
     "openJiuwen-ai/DigitalMate": {
       "environment": "production",
       "label": "digitalmate",
-      "repository": "agent-CI-Infra/dashboard"
+      "repository": "lh913137941/dashboard"
     }
   }
 }
