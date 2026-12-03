@@ -1,45 +1,78 @@
 {
-  "generatedAt": "2026-11-27T23:10:46.889Z",
+  "generatedAt": "2026-12-03T16:57:20.159Z",
   "repo": {
-    "stars": 472,
-    "forks": 59,
+    "stars": 530,
+    "forks": 64,
     "watchers": 0,
-    "openIssuesAndPrs": 197
+    "openIssuesAndPrs": 246
   },
   "contributors": {
-    "total": 40,
-    "activeLast30d": 40,
-    "newLast30d": 38,
+    "total": 44,
+    "activeLast30d": 44,
+    "newLast30d": 34,
     "composition": {
       "internal": 11,
-      "external": 29,
+      "external": 33,
       "unknown": 0
     }
   },
   "pulls": {
-    "total": 300,
-    "open": 52,
-    "merged": 229,
-    "closedUnmerged": 19,
+    "total": 363,
+    "open": 72,
+    "merged": 268,
+    "closedUnmerged": 23,
     "composition": {
-      "internal": 196,
-      "external": 104,
+      "internal": 236,
+      "external": 127,
       "unknown": 0
     }
   },
   "issues": {
-    "total": 245,
-    "open": 145,
-    "closed": 100,
+    "total": 300,
+    "open": 174,
+    "closed": 126,
     "composition": {
-      "internal": 189,
-      "external": 56,
+      "internal": 199,
+      "external": 101,
       "unknown": 0
     },
     "longOpen": {
       "thresholdDays": 30,
-      "count": 0,
-      "items": []
+      "count": 4,
+      "items": [
+        {
+          "number": 14,
+          "title": "[feat] Unified projects: connect assistant chat and shared project context",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-02T01:53:48Z",
+          "waitingHours": 759.0589330555556,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/14"
+        },
+        {
+          "number": 15,
+          "title": "[feat] Agent: complete editing and video delivery entry points for the release",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-02T01:53:56Z",
+          "waitingHours": 759.0567108333333,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/15"
+        },
+        {
+          "number": 17,
+          "title": "[release] Establish repeatable automated checks for release candidates",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-02T01:54:14Z",
+          "waitingHours": 759.0517108333333,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/17"
+        },
+        {
+          "number": 33,
+          "title": "[RFC] agent: 复用成熟 Runtime 的 Skill 与 Harness 能力",
+          "author": "FayeSpica",
+          "createdAt": "2026-11-02T06:54:18Z",
+          "waitingHours": 754.0505997222223,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/33"
+        }
+      ]
     }
   }
 }

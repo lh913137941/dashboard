@@ -1,20 +1,509 @@
 {
-  "generatedAt": "2026-11-27T23:10:46.889Z",
+  "generatedAt": "2026-12-03T16:57:20.159Z",
   "items": [
+    {
+      "number": 3503,
+      "title": "runtime: the shipped image's description label still names DS-Bot v0.3.6 while the image vendors the v0.4.3 pin",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-03T16:02:28Z",
+      "closedAt": null,
+      "waitingHours": 0.9144886111111111,
+      "comments": 0,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3503"
+    },
+    {
+      "number": 3502,
+      "title": "auth: the peer rate limit keys on REMOTE_ADDR, so the edge turns 20 requests per 10 minutes into a site-wide login lockout",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-12-03T14:08:36Z",
+      "closedAt": "2026-12-03T16:44:37Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3502"
+    },
+    {
+      "number": 3500,
+      "title": "docs/upstream: the trust-proxy test's modified_files key repeats the component prefix",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T08:13:34Z",
+      "closedAt": "2026-12-03T16:44:40Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3500"
+    },
+    {
+      "number": 3498,
+      "title": "deploy: the isolated Bot Social overlay's TRUST_PROXY default makes the service refuse to start",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T07:11:30Z",
+      "closedAt": null,
+      "waitingHours": 33.763933055555555,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3498"
+    },
+    {
+      "number": 3495,
+      "title": "NOTICE names dsh@0.2.2-rc.1 as what the image installs; the recipe builds the pinned 0.2.2-rc.5",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T06:07:50Z",
+      "closedAt": null,
+      "waitingHours": 34.825044166666665,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3495"
+    },
+    {
+      "number": 3493,
+      "title": "docs/reuse-audit: shipped-pins names DSH 0.2.2-rc.1 for the image while the image installs 0.2.2-rc.5, and no check compares the two",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T05:36:11Z",
+      "closedAt": "2026-12-02T06:01:34Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3493"
+    },
+    {
+      "number": 3490,
+      "title": "runtime/flybot-image: recipe tests read the host's real /run/secrets model-api file and fail on a provisioned host",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T04:06:07Z",
+      "closedAt": "2026-12-02T05:33:35Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3490"
+    },
+    {
+      "number": 3489,
+      "title": "runtime: the image recipe defaults DSH_VERSION to 0.2.2-rc.1 while the pin installs 0.2.2-rc.5",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-12-02T03:04:48Z",
+      "closedAt": "2026-12-02T05:33:38Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3489"
+    },
+    {
+      "number": 3486,
+      "title": "docs: README names DS-Bot v0.3.10 as the pin; the pin is v0.4.3",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-01T09:42:11Z",
+      "closedAt": null,
+      "waitingHours": 55.25254416666667,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3486"
+    },
+    {
+      "number": 3482,
+      "title": "runtime: clear the steer foreground marker on the mismatch path and keep the borrow's regression case in the repository",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-01T07:34:06Z",
+      "closedAt": null,
+      "waitingHours": 57.38726638888889,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3482"
+    },
+    {
+      "number": 3479,
+      "title": "Web UI: the other 21 pages have no locale path at all — shell markers, then one page family per pull request",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T16:04:56Z",
+      "closedAt": null,
+      "waitingHours": 72.8733775,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3479"
+    },
+    {
+      "number": 3473,
+      "title": "runtime: sync the vendored DS Bot to upstream v0.4.3",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T08:34:38Z",
+      "closedAt": null,
+      "waitingHours": 80.3783775,
+      "comments": 0,
+      "labels": [
+        "agent-working",
+        "area:release"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3473"
+    },
+    {
+      "number": 3472,
+      "title": "runtime: track upstream DS Bot v0.4.3 (published 2026-11-29)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T08:18:22Z",
+      "closedAt": null,
+      "waitingHours": 80.64948861111111,
+      "comments": 0,
+      "labels": [
+        "agent-task",
+        "area:release"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3472"
+    },
+    {
+      "number": 3468,
+      "title": "bot-social: the rate-limit notice test allows under 2 s of burst drift and fails under parallel load",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T06:44:20Z",
+      "closedAt": "2026-11-30T07:31:32Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "bug",
+        "area:social"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3468"
+    },
+    {
+      "number": 3466,
+      "title": "/settings/model-api returns 404 although the settings client routes it",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T06:06:53Z",
+      "closedAt": "2026-11-30T06:44:00Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3466"
+    },
+    {
+      "number": 3462,
+      "title": "runtime-start: capacity falls through to the generic runtime_unavailable code",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T03:10:18Z",
+      "closedAt": "2026-11-30T06:18:46Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3462"
+    },
+    {
+      "number": 3460,
+      "title": "Settings: 190 Chinese characters in shortcuts, privacy and agent-access never reach the bilingual catalog",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-30T01:12:06Z",
+      "closedAt": "2026-11-30T02:31:21Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3460"
+    },
+    {
+      "number": 3458,
+      "title": "visible_inventory census records `line + column`, so 1,909 of 1,913 control lines point at the wrong row",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T18:10:24Z",
+      "closedAt": "2026-11-30T02:13:59Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3458"
+    },
+    {
+      "number": 3455,
+      "title": "docs: the Compose enrollment step names no endpoint, and the obvious one answers 410",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T17:09:25Z",
+      "closedAt": "2026-11-30T02:02:57Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3455"
+    },
+    {
+      "number": 3453,
+      "title": "English /settings render forces lang=\"zh-CN\" on 11 subtrees, including the translated appearance block",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T16:08:46Z",
+      "closedAt": "2026-11-30T01:11:09Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3453"
+    },
+    {
+      "number": 3452,
+      "title": "Auto-provisioned Compose runtime is reported `unmanaged`, so it can never be started",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T15:14:26Z",
+      "closedAt": "2026-11-30T01:11:05Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3452"
+    },
+    {
+      "number": 3448,
+      "title": "Upstream tracker stalls silently once its sync branch exists without a pull request",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T12:02:34Z",
+      "closedAt": null,
+      "waitingHours": 100.91282194444445,
+      "comments": 1,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3448"
+    },
+    {
+      "number": 3447,
+      "title": "docs: two compileall command blocks pass a hyphenated package name, so they compile nothing and still exit 0",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T11:13:49Z",
+      "closedAt": "2026-11-29T16:08:33Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3447"
+    },
+    {
+      "number": 3444,
+      "title": "docs: four run-the-tests instructions still fail on a clean machine now that the overlay test needs PyYAML",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T10:57:05Z",
+      "closedAt": "2026-11-29T11:27:18Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3444"
+    },
+    {
+      "number": 3442,
+      "title": "CI: the isolated bot-social overlay contract is skipped in CI, not verified",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T10:31:43Z",
+      "closedAt": "2026-11-29T11:02:33Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3442"
+    },
+    {
+      "number": 3440,
+      "title": "CI: the frontend ls guard covers one of the three node --test inputs",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T10:24:08Z",
+      "closedAt": "2026-11-29T11:02:29Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3440"
+    },
+    {
+      "number": 3438,
+      "title": "Web UI: unmarked Chinese strings survive the English render on /chat and /settings",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T10:04:52Z",
+      "closedAt": null,
+      "waitingHours": 102.8744886111111,
+      "comments": 7,
+      "labels": [
+        "agent-ready",
+        "agent-working"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3438"
+    },
+    {
+      "number": 3436,
+      "title": "Node 22: plugin tests report cancelled results and exit 1 when awaited work depends on unref'd timers",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-29T05:16:38Z",
+      "closedAt": "2026-11-29T10:04:41Z",
+      "waitingHours": null,
+      "comments": 5,
+      "labels": [],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3436"
+    },
+    {
+      "number": 3434,
+      "title": "Plugin tests inherit host secrets and environment instead of isolating them",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-28T06:55:28Z",
+      "closedAt": "2026-11-29T05:26:28Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "bug",
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3434"
+    },
+    {
+      "number": 3432,
+      "title": "runtime-image: live-reply stream test assumes the next frame is thinking, so a busy runner fails it on a valid preparing snapshot",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isPullRequest": false,
+      "createdAt": "2026-11-28T06:06:01Z",
+      "closedAt": "2026-11-28T06:48:15Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "bug",
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3432"
+    },
     {
       "number": 3421,
       "title": "Dev server: /team-runs returns a JSON 404 because the page route is missing from the static allowlist",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-11-27T13:47:07Z",
-      "closedAt": null,
-      "waitingHours": 9.39441361111111,
-      "comments": 2,
+      "closedAt": "2026-11-28T03:16:49Z",
+      "waitingHours": null,
+      "comments": 3,
       "labels": [
-        "bug",
-        "agent-working"
+        "bug"
       ],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3421"
     },
@@ -23,12 +512,12 @@
       "title": "workspace server: every startup failure prints the same generic line, so a 0755 data directory and a bad origin are indistinguishable",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-11-27T13:42:35Z",
-      "closedAt": null,
-      "waitingHours": 9.469969166666667,
-      "comments": 1,
+      "closedAt": "2026-11-28T03:16:44Z",
+      "waitingHours": null,
+      "comments": 3,
       "labels": [
         "bug"
       ],
@@ -53,15 +542,14 @@
       "title": "Management pages serve an exact asset allowlist, and 31 files under static/ are not in it, so 30 asset URLs 404 and three pages never run their page script",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-11-27T13:39:43Z",
-      "closedAt": null,
-      "waitingHours": 9.517746944444445,
-      "comments": 1,
+      "closedAt": "2026-11-28T03:16:47Z",
+      "waitingHours": null,
+      "comments": 2,
       "labels": [
-        "bug",
-        "agent-working"
+        "bug"
       ],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3418"
     },
@@ -105,7 +593,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T10:11:27Z",
       "closedAt": null,
-      "waitingHours": 36.98885805555555,
+      "waitingHours": 174.7647663888889,
       "comments": 1,
       "labels": [
         "agent-task",
@@ -123,7 +611,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T09:14:41Z",
       "closedAt": null,
-      "waitingHours": 37.93496916666667,
+      "waitingHours": 175.7108775,
       "comments": 1,
       "labels": [
         "agent-task",
@@ -141,7 +629,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T04:07:49Z",
       "closedAt": null,
-      "waitingHours": 43.04941361111111,
+      "waitingHours": 180.82532194444445,
       "comments": 0,
       "labels": [
         "agent-task",
@@ -220,7 +708,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T09:20:30Z",
       "closedAt": null,
-      "waitingHours": 85.83802472222222,
+      "waitingHours": 223.61393305555555,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3367"
@@ -290,7 +778,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T08:20:40Z",
       "closedAt": null,
-      "waitingHours": 86.83524694444445,
+      "waitingHours": 224.61115527777778,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3359"
@@ -304,7 +792,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T07:53:11Z",
       "closedAt": null,
-      "waitingHours": 87.2933025,
+      "waitingHours": 225.06921083333333,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3357"
@@ -332,7 +820,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T07:33:56Z",
       "closedAt": null,
-      "waitingHours": 87.61413583333334,
+      "waitingHours": 225.39004416666666,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3354"
@@ -346,7 +834,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T02:00:41Z",
       "closedAt": null,
-      "waitingHours": 93.1683025,
+      "waitingHours": 230.94421083333333,
       "comments": 3,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3352"
@@ -868,7 +1356,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-21T02:49:05Z",
       "closedAt": null,
-      "waitingHours": 164.36163583333334,
+      "waitingHours": 302.13754416666666,
       "comments": 3,
       "labels": [
         "needs-human"
@@ -2030,7 +2518,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:33Z",
       "closedAt": null,
-      "waitingHours": 279.83719138888887,
+      "waitingHours": 417.6130997222222,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2067,7 +2555,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:31Z",
       "closedAt": null,
-      "waitingHours": 279.83774694444446,
+      "waitingHours": 417.61365527777775,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2086,7 +2574,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:30Z",
       "closedAt": null,
-      "waitingHours": 279.8380247222222,
+      "waitingHours": 417.61393305555555,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2180,7 +2668,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:24Z",
       "closedAt": null,
-      "waitingHours": 279.83969138888887,
+      "waitingHours": 417.6155997222222,
       "comments": 4,
       "labels": [
         "enhancement",
@@ -2252,7 +2740,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T04:03:36Z",
       "closedAt": null,
-      "waitingHours": 283.1196913888889,
+      "waitingHours": 420.89559972222224,
       "comments": 4,
       "labels": [
         "needs-human"
@@ -2593,7 +3081,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-14T01:50:25Z",
       "closedAt": null,
-      "waitingHours": 333.3394136111111,
+      "waitingHours": 471.1153219444444,
       "comments": 30,
       "labels": [
         "agent-pr"
@@ -8005,7 +8493,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-04T02:01:23Z",
       "closedAt": null,
-      "waitingHours": 573.1566358333333,
+      "waitingHours": 710.9325441666666,
       "comments": 1,
       "labels": [
         "bug",
@@ -22315,7 +22803,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-21T02:15:52Z",
       "closedAt": null,
-      "waitingHours": 908.9152469444444,
+      "waitingHours": 1046.6911552777779,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -22364,7 +22852,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-21T02:03:34Z",
       "closedAt": null,
-      "waitingHours": 909.1202469444445,
+      "waitingHours": 1046.8961552777778,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -22810,7 +23298,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-20T06:54:42Z",
       "closedAt": null,
-      "waitingHours": 928.2680247222222,
+      "waitingHours": 1066.0439330555555,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -23345,7 +23833,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-19T13:50:30Z",
       "closedAt": null,
-      "waitingHours": 945.3380247222223,
+      "waitingHours": 1083.1139330555557,
       "comments": 13,
       "labels": [
         "enhancement",
@@ -24036,7 +24524,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-18T13:50:02Z",
       "closedAt": null,
-      "waitingHours": 969.3458025,
+      "waitingHours": 1107.1217108333333,
       "comments": 10,
       "labels": [
         "enhancement",
@@ -26213,7 +26701,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T16:15:48Z",
       "closedAt": null,
-      "waitingHours": 1062.9163580555555,
+      "waitingHours": 1200.6922663888888,
       "comments": 4,
       "labels": [
         "enhancement",
@@ -26666,7 +27154,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:29:38Z",
       "closedAt": null,
-      "waitingHours": 1070.6858025,
+      "waitingHours": 1208.4617108333334,
       "comments": 0,
       "labels": [
         "enhancement",
@@ -26684,7 +27172,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:29:37Z",
       "closedAt": null,
-      "waitingHours": 1070.6860802777778,
+      "waitingHours": 1208.461988611111,
       "comments": 0,
       "labels": [
         "enhancement",
@@ -26716,7 +27204,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:26:31Z",
       "closedAt": null,
-      "waitingHours": 1070.7377469444446,
+      "waitingHours": 1208.5136552777778,
       "comments": 0,
       "labels": [
         "enhancement",

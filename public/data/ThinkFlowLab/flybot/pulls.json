@@ -1,6 +1,873 @@
 {
-  "generatedAt": "2026-11-27T23:10:46.889Z",
+  "generatedAt": "2026-12-03T16:57:20.159Z",
   "items": [
+    {
+      "number": 3505,
+      "title": "docs/upstream: drop the repeated component prefix from the manifest key",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-03T16:06:09Z",
+      "mergedAt": "2026-12-03T16:43:18Z",
+      "closedAt": "2026-12-03T16:43:18Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T0"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3505"
+    },
+    {
+      "number": 3504,
+      "title": "auth: key the peer rate-limit bucket on the trusted proxy address",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-03T16:06:06Z",
+      "mergedAt": "2026-12-03T16:32:29Z",
+      "closedAt": "2026-12-03T16:32:29Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3504"
+    },
+    {
+      "number": 3501,
+      "title": "Explain model limits in failed private replies",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T23:31:05Z",
+      "mergedAt": "2026-12-02T23:58:10Z",
+      "closedAt": "2026-12-02T23:58:10Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3501"
+    },
+    {
+      "number": 3499,
+      "title": "deploy: keep the isolated Bot Social TRUST_PROXY default one the service accepts",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T07:11:51Z",
+      "mergedAt": "2026-12-02T07:45:19Z",
+      "closedAt": "2026-12-02T07:45:19Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3499"
+    },
+    {
+      "number": 3497,
+      "title": "NOTICE: name the vendored DS-Bot tag from the pin, not v0.3.10",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T06:42:57Z",
+      "mergedAt": "2026-12-02T07:19:58Z",
+      "closedAt": "2026-12-02T07:19:58Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3497"
+    },
+    {
+      "number": 3496,
+      "title": "NOTICE: name the dsh version the image actually builds",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T06:08:26Z",
+      "mergedAt": "2026-12-02T06:35:17Z",
+      "closedAt": "2026-12-02T06:35:17Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3496"
+    },
+    {
+      "number": 3494,
+      "title": "docs/reuse-audit: record the shipped DSH version and gate the recipe against the pin",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T05:37:04Z",
+      "mergedAt": "2026-12-02T05:59:15Z",
+      "closedAt": "2026-12-02T05:59:15Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3494"
+    },
+    {
+      "number": 3492,
+      "title": "runtime/flybot-image: keep the model-api recipe test off the host secret store",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T04:53:40Z",
+      "mergedAt": "2026-12-02T05:18:13Z",
+      "closedAt": "2026-12-02T05:18:13Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3492"
+    },
+    {
+      "number": 3491,
+      "title": "runtime: require DSH_VERSION as an explicit build-arg",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-02T04:08:24Z",
+      "mergedAt": "2026-12-02T04:34:24Z",
+      "closedAt": "2026-12-02T04:34:24Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3491"
+    },
+    {
+      "number": 3488,
+      "title": "docs: name DS-Bot v0.4.3 as the pinned runtime in README and roadmap",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T09:51:44Z",
+      "mergedAt": "2026-12-02T02:17:27Z",
+      "closedAt": "2026-12-02T02:17:27Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T0"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3488"
+    },
+    {
+      "number": 3487,
+      "title": "web: give /about an English channel through the page dictionary",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T09:45:07Z",
+      "mergedAt": "2026-12-01T10:09:09Z",
+      "closedAt": "2026-12-01T10:09:09Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3487"
+    },
+    {
+      "number": 3485,
+      "title": "web: give the chat appearance and report tooltips their short zh wording",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T08:40:13Z",
+      "mergedAt": "2026-12-01T09:00:53Z",
+      "closedAt": "2026-12-01T09:00:53Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3485"
+    },
+    {
+      "number": 3484,
+      "title": "runtime-image: heal a steer's borrowed foreground from the Bot record on start",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T07:47:19Z",
+      "mergedAt": "2026-12-01T08:09:30Z",
+      "closedAt": "2026-12-01T08:09:30Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3484"
+    },
+    {
+      "number": 3483,
+      "title": "web: give contacts, guide and download an en channel through a page dictionary (#3479)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T07:41:42Z",
+      "mergedAt": "2026-12-01T08:33:55Z",
+      "closedAt": "2026-12-01T08:33:55Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3483"
+    },
+    {
+      "number": 3481,
+      "title": "web: align the ungated pages with the shipped catalog copy (#3479)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-01T04:12:49Z",
+      "mergedAt": "2026-12-01T06:30:21Z",
+      "closedAt": "2026-12-01T06:30:21Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3481"
+    },
+    {
+      "number": 3480,
+      "title": "web: mark the shared shell of the 20 ungated pages for translation (#3479)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T16:18:06Z",
+      "mergedAt": "2026-12-01T03:11:16Z",
+      "closedAt": "2026-12-01T03:11:16Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3480"
+    },
+    {
+      "number": 3478,
+      "title": "settings: mark the media, skill-key and channel panels for translation",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T15:10:51Z",
+      "mergedAt": "2026-11-30T15:26:43Z",
+      "closedAt": "2026-11-30T15:26:43Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3478"
+    },
+    {
+      "number": 3477,
+      "title": "Settings: localize the remaining runtime strings",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T13:05:35Z",
+      "mergedAt": "2026-11-30T13:28:41Z",
+      "closedAt": "2026-11-30T13:28:41Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3477"
+    },
+    {
+      "number": 3476,
+      "title": "Settings: localize the connectors runtime strings",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T11:14:49Z",
+      "mergedAt": "2026-11-30T11:29:37Z",
+      "closedAt": "2026-11-30T11:29:37Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3476"
+    },
+    {
+      "number": 3475,
+      "title": "Show live desktop progress in private chat",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T09:13:31Z",
+      "mergedAt": "2026-11-30T09:36:51Z",
+      "closedAt": "2026-11-30T09:36:51Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3475"
+    },
+    {
+      "number": 3474,
+      "title": "runtime: sync the vendored DS Bot to upstream v0.4.3",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T08:45:00Z",
+      "mergedAt": "2026-12-01T07:31:19Z",
+      "closedAt": "2026-12-01T07:31:20Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3474"
+    },
+    {
+      "number": 3471,
+      "title": "Settings: mark the connectors panel for English",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T08:16:02Z",
+      "mergedAt": "2026-11-30T10:51:50Z",
+      "closedAt": "2026-11-30T10:51:50Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3471"
+    },
+    {
+      "number": 3470,
+      "title": "runtime: track upstream DS Bot v0.4.2",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "closed",
+      "isDraft": false,
+      "createdAt": "2026-11-30T08:07:21Z",
+      "mergedAt": null,
+      "closedAt": "2026-11-30T08:36:12Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3470"
+    },
+    {
+      "number": 3469,
+      "title": "Loosen the rate-limit notice tests to the burst's own duration",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T06:54:39Z",
+      "mergedAt": "2026-11-30T07:29:49Z",
+      "closedAt": "2026-11-30T07:29:49Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3469"
+    },
+    {
+      "number": 3467,
+      "title": "Serve /settings/model-api from the settings shell",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T06:11:39Z",
+      "mergedAt": "2026-11-30T06:24:58Z",
+      "closedAt": "2026-11-30T06:24:58Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3467"
+    },
+    {
+      "number": 3465,
+      "title": "Use native steering for ordinary Personal Agent messages",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T03:56:30Z",
+      "mergedAt": "2026-11-30T04:07:45Z",
+      "closedAt": "2026-11-30T04:07:45Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3465"
+    },
+    {
+      "number": 3464,
+      "title": "Steer an active private DS-Bot turn from FlyBot chat",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T03:32:42Z",
+      "mergedAt": "2026-11-30T03:48:13Z",
+      "closedAt": "2026-11-30T03:48:13Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3464"
+    },
+    {
+      "number": 3463,
+      "title": "runtime: give the manual start path its own capacity refusal",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T03:26:22Z",
+      "mergedAt": "2026-11-30T06:18:05Z",
+      "closedAt": "2026-11-30T06:18:05Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3463"
+    },
+    {
+      "number": 3461,
+      "title": "Settings: localize the shortcuts, privacy and agent-access subpages for the English render",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T02:13:36Z",
+      "mergedAt": "2026-11-30T02:30:54Z",
+      "closedAt": "2026-11-30T02:30:54Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3461"
+    },
+    {
+      "number": 3459,
+      "title": "visible_inventory: record the real source line, not parser line + column",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-30T01:09:52Z",
+      "mergedAt": "2026-11-30T02:11:38Z",
+      "closedAt": "2026-11-30T02:11:38Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3459"
+    },
+    {
+      "number": 3457,
+      "title": "docs: name the calls that still create the enrollment workspace",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T18:08:47Z",
+      "mergedAt": "2026-11-30T01:16:36Z",
+      "closedAt": "2026-11-30T01:16:36Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T0"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3457"
+    },
+    {
+      "number": 3456,
+      "title": "Settings: drop the hardcoded zh-CN language on settings subtrees",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T17:16:17Z",
+      "mergedAt": "2026-11-29T18:15:29Z",
+      "closedAt": "2026-11-29T18:15:29Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3456"
+    },
+    {
+      "number": 3454,
+      "title": "Runtime readiness keeps the account instance when the gateway table is absent",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T16:11:19Z",
+      "mergedAt": "2026-11-29T18:21:24Z",
+      "closedAt": "2026-11-29T18:21:24Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3454"
+    },
+    {
+      "number": 3451,
+      "title": "ci: retry the upstream tracker pull request instead of skipping on an existing branch",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T13:11:24Z",
+      "mergedAt": "2026-12-02T04:24:43Z",
+      "closedAt": "2026-12-02T04:24:43Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3451"
+    },
+    {
+      "number": 3450,
+      "title": "docs: two compileall blocks name a directory that does not exist and still exit 0 (#3447)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T13:01:41Z",
+      "mergedAt": "2026-11-29T15:13:42Z",
+      "closedAt": "2026-11-29T15:13:42Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "risk:T0"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3450"
+    },
+    {
+      "number": 3449,
+      "title": "Settings: localize the appearance subpage for the English render (#3438)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T13:01:05Z",
+      "mergedAt": "2026-11-29T15:08:35Z",
+      "closedAt": "2026-11-29T15:08:35Z",
+      "waitingHours": null,
+      "comments": 3,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3449"
+    },
+    {
+      "number": 3446,
+      "title": "Settings: localize the connector directory rows for the English render",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T11:13:31Z",
+      "mergedAt": "2026-11-29T11:55:52Z",
+      "closedAt": "2026-11-29T11:55:52Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3446"
+    },
+    {
+      "number": 3445,
+      "title": "docs: four run-the-tests instructions cannot pass on a clean machine",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T11:11:37Z",
+      "mergedAt": "2026-11-29T11:26:41Z",
+      "closedAt": "2026-11-29T11:26:41Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T0"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3445"
+    },
+    {
+      "number": 3443,
+      "title": "CI: install the pinned YAML parser so the isolated Bot Social overlay contract cannot be skipped",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T10:38:34Z",
+      "mergedAt": "2026-11-29T10:51:45Z",
+      "closedAt": "2026-11-29T10:51:45Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3443"
+    },
+    {
+      "number": 3441,
+      "title": "List every node --test input in the CI guard",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T10:25:01Z",
+      "mergedAt": "2026-11-29T10:37:06Z",
+      "closedAt": "2026-11-29T10:37:06Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3441"
+    },
+    {
+      "number": 3439,
+      "title": "Localize the remaining Chat markup for the English render",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T10:05:46Z",
+      "mergedAt": "2026-11-29T10:23:03Z",
+      "closedAt": "2026-11-29T10:23:03Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3439"
+    },
+    {
+      "number": 3437,
+      "title": "Keep the Node 22 plugin tests alive while they await unref'd timers",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T05:26:09Z",
+      "mergedAt": "2026-11-29T09:14:32Z",
+      "closedAt": "2026-11-29T09:14:32Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3437"
+    },
+    {
+      "number": 3435,
+      "title": "Isolate the plugin test suite from host secrets",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-29T01:08:29Z",
+      "mergedAt": "2026-11-29T05:21:14Z",
+      "closedAt": "2026-11-29T05:21:14Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3435"
+    },
+    {
+      "number": 3433,
+      "title": "Accept the admission snapshot in the live reply frame test (#3432)",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T06:34:04Z",
+      "mergedAt": "2026-11-28T06:47:42Z",
+      "closedAt": "2026-11-28T06:47:42Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3433"
+    },
+    {
+      "number": 3431,
+      "title": "Interrupt an active Personal Agent reply when a new message arrives",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T05:11:53Z",
+      "mergedAt": "2026-11-28T05:22:15Z",
+      "closedAt": "2026-11-28T05:22:15Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3431"
+    },
+    {
+      "number": 3430,
+      "title": "Release private reply queues after interrupted DS-Bot turns",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T03:30:36Z",
+      "mergedAt": "2026-11-28T03:51:25Z",
+      "closedAt": "2026-11-28T03:51:25Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3430"
+    },
+    {
+      "number": 3429,
+      "title": "Register the /team-runs page route in SettingsPage",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T02:45:44Z",
+      "mergedAt": "2026-11-28T03:08:13Z",
+      "closedAt": "2026-11-28T03:08:13Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3429"
+    },
+    {
+      "number": 3428,
+      "title": "Streamline the Tasks page layout",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T02:19:16Z",
+      "mergedAt": "2026-11-28T02:29:45Z",
+      "closedAt": "2026-11-28T02:29:45Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T1"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3428"
+    },
+    {
+      "number": 3427,
+      "title": "static: serve every asset under static/ through the management allowlist",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T02:10:10Z",
+      "mergedAt": "2026-11-28T02:23:44Z",
+      "closedAt": "2026-11-28T02:23:44Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3427"
+    },
+    {
+      "number": 3426,
+      "title": "Simplify FlyBot navigation and bring tasks together",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T02:04:30Z",
+      "mergedAt": "2026-11-28T02:14:52Z",
+      "closedAt": "2026-11-28T02:14:52Z",
+      "waitingHours": null,
+      "comments": 0,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3426"
+    },
+    {
+      "number": 3425,
+      "title": "server: name the precondition that stopped startup",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-11-28T00:03:22Z",
+      "mergedAt": "2026-11-28T00:14:48Z",
+      "closedAt": "2026-11-28T00:14:48Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T2"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3425"
+    },
     {
       "number": 3424,
       "title": "Show native confirmation cards in private chats",
@@ -342,13 +1209,13 @@
       "title": "Add a report-only risk-tier workflow (Related #3393)",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isDraft": false,
       "createdAt": "2026-11-26T06:49:05Z",
       "mergedAt": null,
-      "closedAt": null,
-      "waitingHours": 40.36163583333333,
-      "comments": 0,
+      "closedAt": "2026-11-28T03:17:31Z",
+      "waitingHours": null,
+      "comments": 1,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3396"
     },
@@ -545,7 +1412,7 @@
       "createdAt": "2026-11-25T03:01:23Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 68.15663583333334,
+      "waitingHours": 205.93254416666667,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3382"
@@ -771,7 +1638,7 @@
       "createdAt": "2026-11-24T08:06:43Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 87.06774694444445,
+      "waitingHours": 224.84365527777777,
       "comments": 3,
       "labels": [
         "risk:T2"
@@ -805,7 +1672,7 @@
       "createdAt": "2026-11-24T04:08:01Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 91.04608027777778,
+      "waitingHours": 228.82198861111112,
       "comments": 3,
       "labels": [
         "risk:T2"
@@ -2801,7 +3668,7 @@
       "createdAt": "2026-11-16T07:11:23Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 279.98996916666664,
+      "waitingHours": 417.7658775,
       "comments": 1,
       "labels": [
         "risk:T3"

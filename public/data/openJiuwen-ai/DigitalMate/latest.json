@@ -1,45 +1,350 @@
 {
-  "generatedAt": "2026-11-27T23:10:46.889Z",
+  "generatedAt": "2026-12-03T16:57:20.159Z",
   "repo": {
-    "stars": 7,
-    "forks": 13,
+    "stars": 14,
+    "forks": 38,
     "watchers": 0,
-    "openIssuesAndPrs": 156
+    "openIssuesAndPrs": 691
   },
   "contributors": {
-    "total": 19,
-    "activeLast30d": 19,
-    "newLast30d": 19,
+    "total": 44,
+    "activeLast30d": 31,
+    "newLast30d": 17,
     "composition": {
-      "internal": 19,
-      "external": 0,
+      "internal": 18,
+      "external": 26,
       "unknown": 0
     }
   },
   "pulls": {
-    "total": 247,
-    "open": 43,
-    "merged": 150,
-    "closedUnmerged": 54,
+    "total": 2646,
+    "open": 183,
+    "merged": 2001,
+    "closedUnmerged": 462,
     "composition": {
-      "internal": 245,
-      "external": 0,
-      "unknown": 2
+      "internal": 2431,
+      "external": 158,
+      "unknown": 57
     }
   },
   "issues": {
-    "total": 244,
-    "open": 113,
-    "closed": 131,
+    "total": 1309,
+    "open": 508,
+    "closed": 801,
     "composition": {
-      "internal": 244,
-      "external": 0,
-      "unknown": 0
+      "internal": 1199,
+      "external": 75,
+      "unknown": 35
     },
     "longOpen": {
       "thresholdDays": 30,
-      "count": 0,
-      "items": []
+      "count": 38,
+      "items": [
+        {
+          "number": 65,
+          "title": "[观察] 发现负一屏目前未与个人记忆接通",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-20T01:34:19Z",
+          "waitingHours": 1071.3836552777777,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/65"
+        },
+        {
+          "number": 95,
+          "title": "[Feature]: 手机端提 GitHub issue 要求在聊天中粘贴原始 Token，无授权连接流程",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-21T04:29:50Z",
+          "waitingHours": 1044.4583775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/95"
+        },
+        {
+          "number": 144,
+          "title": "[Feature]: 代码仓用例补充",
+          "author": "hlXia-mm",
+          "createdAt": "2026-10-23T04:50:23Z",
+          "waitingHours": 996.1158775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/144"
+        },
+        {
+          "number": 147,
+          "title": "[Roadmap] 项目核心能力演进与 Demo 演示追踪",
+          "author": "niuypei",
+          "createdAt": "2026-10-23T07:26:57Z",
+          "waitingHours": 993.5064330555556,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/147"
+        },
+        {
+          "number": 176,
+          "title": "[Demo] 订票端到端能力",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-23T15:22:45Z",
+          "waitingHours": 985.5764330555555,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/176"
+        },
+        {
+          "number": 177,
+          "title": "[Demo] 群聊加入与适时插话",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-23T15:22:54Z",
+          "waitingHours": 985.5739330555556,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/177"
+        },
+        {
+          "number": 178,
+          "title": "[Demo] 主动提醒与私人助理式开口",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-23T15:38:38Z",
+          "waitingHours": 985.3117108333333,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/178"
+        },
+        {
+          "number": 179,
+          "title": "[Demo] 多模态生成（图/音/视频）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-23T15:38:46Z",
+          "waitingHours": 985.3094886111111,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/179"
+        },
+        {
+          "number": 180,
+          "title": "[Demo] 办公套件文件编辑（PDF/Word/Excel/PPT）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-23T15:38:47Z",
+          "waitingHours": 985.3092108333333,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/180"
+        },
+        {
+          "number": 190,
+          "title": "[Feature]: 名片 / 身份柜（公司 · 开源 · 社媒身份）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-24T05:33:44Z",
+          "waitingHours": 971.3933775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/190"
+        },
+        {
+          "number": 200,
+          "title": "[RFC]: 今日资讯简报（Horizon 式编辑层，壳上仅结果卡）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-25T09:03:56Z",
+          "waitingHours": 943.8900441666667,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/200"
+        },
+        {
+          "number": 209,
+          "title": "[RFC]: DigitalMate agent 评测体系（capability + regression）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-26T04:28:27Z",
+          "waitingHours": 924.4814330555555,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/209"
+        },
+        {
+          "number": 219,
+          "title": "[Feature] Agent 任务轨迹 Timeline（参考 DeepSeek Harness）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-26T07:54:25Z",
+          "waitingHours": 921.0486552777778,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/219"
+        },
+        {
+          "number": 221,
+          "title": "[Feature] 客户端内连接账号（飞书 / 邮箱 / GitHub / Gitee）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-26T08:04:20Z",
+          "waitingHours": 920.8833775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/221"
+        },
+        {
+          "number": 223,
+          "title": "[Feature]: 首 token 时延（TTFT）约 5s，含搜索/工具调用时超过 20s，明显高于业界主流约 500ms",
+          "author": "huben0423-hw",
+          "createdAt": "2026-10-26T08:21:17Z",
+          "waitingHours": 920.6008775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/223"
+        },
+        {
+          "number": 228,
+          "title": "[Feature]: 音频文件无法处理",
+          "author": "hlXia-mm",
+          "createdAt": "2026-10-26T08:34:12Z",
+          "waitingHours": 920.3855997222222,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/228"
+        },
+        {
+          "number": 242,
+          "title": "[UX]: Beebou 形象浮层遮挡用户消息，影响问题核对",
+          "author": "huben0423-hw",
+          "createdAt": "2026-10-26T09:09:45Z",
+          "waitingHours": 919.7930997222222,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/242"
+        },
+        {
+          "number": 243,
+          "title": "[Feature]: 结果产物交互缺陷——机型对比提供来源可核验的结构化商品卡片",
+          "author": "huben0423-hw",
+          "createdAt": "2026-10-26T09:09:46Z",
+          "waitingHours": 919.7928219444444,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/243"
+        },
+        {
+          "number": 250,
+          "title": "[Feature]: 跨轮改写丢失上文正文，助手称「原文不在当前上下文」，改写退化为按主题重写",
+          "author": "qq56734",
+          "createdAt": "2026-10-26T09:38:30Z",
+          "waitingHours": 919.3139330555556,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/250"
+        },
+        {
+          "number": 277,
+          "title": "[Doc]: 核对并完善 Orbit ST 默认用例与选择参数说明",
+          "author": "LuckySamoyed",
+          "createdAt": "2026-10-27T06:58:07Z",
+          "waitingHours": 897.9869886111111,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/277"
+        },
+        {
+          "number": 284,
+          "title": "[Feature]: 话题路由回收后重新接入（会话内话题分段与导航）",
+          "author": "qq56734",
+          "createdAt": "2026-10-27T12:17:24Z",
+          "waitingHours": 892.6655997222222,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/284"
+        },
+        {
+          "number": 289,
+          "title": "[Feature]: 构建统一的 Agent 回复安全体系",
+          "author": "huben0423-hw",
+          "createdAt": "2026-10-27T15:44:00Z",
+          "waitingHours": 889.2222663888889,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/289"
+        },
+        {
+          "number": 325,
+          "title": "[Feature]: 支持飞书群聊",
+          "author": "qq56734",
+          "createdAt": "2026-10-29T09:36:26Z",
+          "waitingHours": 847.3483775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/325"
+        },
+        {
+          "number": 328,
+          "title": "[Feature]: 提升语音输入识别准确率（中英混说 / 专有名词 / 噪声场景）",
+          "author": "huben0423-hw",
+          "createdAt": "2026-10-29T11:41:44Z",
+          "waitingHours": 845.2600441666667,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/328"
+        },
+        {
+          "number": 335,
+          "title": "[Feature]: 「问题单」列表未按类型筛选，把 RFC/Feature 混进工单",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-29T15:06:38Z",
+          "waitingHours": 841.8450441666666,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/335"
+        },
+        {
+          "number": 336,
+          "title": "[Feature]: Issue 链接首轮为裸 URL 不可点，二次才改成可点链",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-29T15:06:41Z",
+          "waitingHours": 841.8442108333334,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/336"
+        },
+        {
+          "number": 348,
+          "title": "[RFC]: 冒烟表 + 泛化用例门禁，提升 CI/发版效率",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-29T16:38:41Z",
+          "waitingHours": 840.3108775,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/348"
+        },
+        {
+          "number": 356,
+          "title": "[Feature]: 多图解读质量对标豆包（结构/来源/收束）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-30T01:19:17Z",
+          "waitingHours": 831.6342108333333,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/356"
+        },
+        {
+          "number": 375,
+          "title": "[Feature]: 长答默认卡片 + 渐进式披露（proposal）",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-10-30T16:51:01Z",
+          "waitingHours": 816.1053219444444,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/375"
+        },
+        {
+          "number": 382,
+          "title": "[Feature]: 开放话题被过度澄清反问，未先给可回答范围（对标豆包）",
+          "author": "haowenz001",
+          "createdAt": "2026-10-31T01:28:16Z",
+          "waitingHours": 807.4844886111111,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/382"
+        },
+        {
+          "number": 384,
+          "title": "[Feature]: 缺少操作本地 App 的能力（美团外卖等），「AI 点外卖」被用户视为真需求",
+          "author": "haowenz001",
+          "createdAt": "2026-10-31T01:28:18Z",
+          "waitingHours": 807.4839330555556,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/384"
+        },
+        {
+          "number": 385,
+          "title": "[Feature]: 提供「群反馈 → 仓库 issue」的自动整理能力",
+          "author": "haowenz001",
+          "createdAt": "2026-10-31T01:28:19Z",
+          "waitingHours": 807.4836552777778,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/385"
+        },
+        {
+          "number": 454,
+          "title": "[UX]: 多任务应主动分多气泡推进，勿依赖用户反复「继续」",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-01T09:50:11Z",
+          "waitingHours": 775.1192108333333,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/454"
+        },
+        {
+          "number": 456,
+          "title": "[Feature]: 对话内定时提醒未出现在「提醒」页",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-01T09:54:06Z",
+          "waitingHours": 775.0539330555556,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/456"
+        },
+        {
+          "number": 460,
+          "title": "[Feature]: 定时提醒到点仅会话文案，无系统推送通知",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-01T10:14:26Z",
+          "waitingHours": 774.7150441666666,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/460"
+        },
+        {
+          "number": 463,
+          "title": "[Feature]: 对标小艺Work，加云端 Workswarm/云电脑链接与运行环境入口",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-01T13:03:55Z",
+          "waitingHours": 771.8903219444444,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/463"
+        },
+        {
+          "number": 464,
+          "title": "[Feature]: 短指令「加上」丢失上一轮 PR/label 近上下文",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-02T00:08:49Z",
+          "waitingHours": 760.8086552777778,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/464"
+        },
+        {
+          "number": 500,
+          "title": "[Feature]: Clean up obsolete repository scaffolding and audit legacy code",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-03T08:14:25Z",
+          "waitingHours": 728.7153219444444,
+          "url": "https://github.com/openJiuwen-ai/DigitalMate/issues/500"
+        }
+      ]
     }
   }
 }

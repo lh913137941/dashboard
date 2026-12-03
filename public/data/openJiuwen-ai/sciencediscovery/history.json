@@ -763,5 +763,22 @@
     "closedIssues": 25,
     "activeContributors": 7,
     "collectedAt": "2026-11-27T23:10:46.889Z"
+  },
+  {
+    "date": "2026-12-03",
+    "stars": 307,
+    "forks": 43,
+    "watchers": 1,
+    "openPulls": 100,
+    "openIssues": 116,
+    "totalPulls": 1074,
+    "totalIssues": 772,
+    "newPulls": 24,
+    "mergedPulls": 27,
+    "closedUnmergedPulls": 5,
+    "newIssues": 28,
+    "closedIssues": 16,
+    "activeContributors": 6,
+    "collectedAt": "2026-12-03T16:57:20.159Z"
   }
 ]

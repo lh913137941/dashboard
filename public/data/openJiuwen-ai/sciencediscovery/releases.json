@@ -1,6 +1,17 @@
 {
-  "generatedAt": "2026-11-27T23:10:46.889Z",
+  "generatedAt": "2026-12-03T16:57:20.159Z",
   "items": [
+    {
+      "tag": "v0.4.0",
+      "name": "ScienceDiscovery v0.4.0 Release Note",
+      "publishedAt": "2026-11-30T18:34:10Z",
+      "prerelease": false,
+      "readmeUrl": "https://github.com/openJiuwen-ai/sciencediscovery/blob/v0.4.0/README.md",
+      "releaseNoteUrl": "https://github.com/openJiuwen-ai/sciencediscovery/releases/tag/v0.4.0",
+      "videoUrl": null,
+      "homepage": "https://sciencediscovery.github.io/zh/index.html",
+      "branch": "main"
+    },
     {
       "tag": "v0.4.0-rc1",
       "name": "ScienceDiscovery v0.4.0.rc1 Release Note",
