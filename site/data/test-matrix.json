@@ -1,9 +1,9 @@
 {
  "schema": "digitalmate/test-matrix@1",
- "generatedAt": "2026-12-04T08:12:17.989Z",
+ "generatedAt": "2026-12-04T18:26:27.117Z",
  "source": {
   "repository": "openJiuwen-ai/DigitalMate",
-  "main": "3a288261",
+  "main": "f87f8651",
   "refs": [
    {
     "label": "test/st-complete-coverage",
