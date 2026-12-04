@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-03T16:57:20.159Z",
+  "generatedAt": "2026-12-04T22:14:41.914Z",
   "items": [
     {
       "login": "yuanzhou75",
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-09-23T15:31:43Z",
-      "lastContributionAt": "2026-12-03T16:47:20Z",
-      "pulls": 247,
-      "issues": 128,
+      "lastContributionAt": "2026-12-04T16:45:22Z",
+      "pulls": 250,
+      "issues": 132,
       "reviews": 0
     },
     {
@@ -26,9 +26,9 @@
       "contributionType": "unknown",
       "isBot": true,
       "firstContributionAt": "2026-11-10T15:10:06Z",
-      "lastContributionAt": "2026-12-03T12:26:27Z",
-      "pulls": 141,
-      "issues": 43,
+      "lastContributionAt": "2026-12-04T10:40:58Z",
+      "pulls": 144,
+      "issues": 51,
       "reviews": 0
     },
     {
@@ -76,9 +76,9 @@
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-10-13T08:28:49Z",
-      "lastContributionAt": "2026-12-03T11:36:18Z",
-      "pulls": 72,
-      "issues": 21,
+      "lastContributionAt": "2026-12-04T17:13:50Z",
+      "pulls": 85,
+      "issues": 22,
       "reviews": 0
     },
     {
@@ -86,8 +86,8 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-10-22T08:38:41Z",
-      "lastContributionAt": "2026-12-03T11:11:54Z",
-      "pulls": 50,
+      "lastContributionAt": "2026-12-04T21:56:10Z",
+      "pulls": 54,
       "issues": 42,
       "reviews": 0
     },
@@ -96,9 +96,9 @@
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-09-16T08:52:03Z",
-      "lastContributionAt": "2026-12-01T11:23:25Z",
-      "pulls": 21,
-      "issues": 38,
+      "lastContributionAt": "2026-12-04T10:51:28Z",
+      "pulls": 22,
+      "issues": 39,
       "reviews": 0
     },
     {
@@ -106,8 +106,8 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-10-14T01:38:30Z",
-      "lastContributionAt": "2026-11-30T07:45:18Z",
-      "pulls": 40,
+      "lastContributionAt": "2026-12-04T07:04:56Z",
+      "pulls": 41,
       "issues": 14,
       "reviews": 0
     },
@@ -136,9 +136,9 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-10-19T01:49:53Z",
-      "lastContributionAt": "2026-12-03T12:50:04Z",
-      "pulls": 22,
-      "issues": 11,
+      "lastContributionAt": "2026-12-04T09:00:39Z",
+      "pulls": 24,
+      "issues": 12,
       "reviews": 0
     },
     {

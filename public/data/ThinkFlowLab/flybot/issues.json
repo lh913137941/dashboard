@@ -1,20 +1,34 @@
 {
-  "generatedAt": "2026-12-03T16:57:20.159Z",
+  "generatedAt": "2026-12-04T22:14:41.914Z",
   "items": [
+    {
+      "number": 3507,
+      "title": "tests: restore the two regression cases the #3502 test patch absorbed",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "open",
+      "isPullRequest": false,
+      "createdAt": "2026-12-03T17:10:50Z",
+      "closedAt": null,
+      "waitingHours": 29.064420555555557,
+      "comments": 0,
+      "labels": [
+        "agent-ready"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3507"
+    },
     {
       "number": 3503,
       "title": "runtime: the shipped image's description label still names DS-Bot v0.3.6 while the image vendors the v0.4.3 pin",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-12-03T16:02:28Z",
-      "closedAt": null,
-      "waitingHours": 0.9144886111111111,
-      "comments": 0,
-      "labels": [
-        "agent-ready"
-      ],
+      "closedAt": "2026-12-03T17:36:06Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3503"
     },
     {
@@ -56,16 +70,13 @@
       "title": "deploy: the isolated Bot Social overlay's TRUST_PROXY default makes the service refuse to start",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-12-02T07:11:30Z",
-      "closedAt": null,
-      "waitingHours": 33.763933055555555,
-      "comments": 1,
-      "labels": [
-        "agent-ready",
-        "agent-working"
-      ],
+      "closedAt": "2026-12-03T17:36:49Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3498"
     },
     {
@@ -73,16 +84,13 @@
       "title": "NOTICE names dsh@0.2.2-rc.1 as what the image installs; the recipe builds the pinned 0.2.2-rc.5",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-12-02T06:07:50Z",
-      "closedAt": null,
-      "waitingHours": 34.825044166666665,
-      "comments": 1,
-      "labels": [
-        "agent-ready",
-        "agent-working"
-      ],
+      "closedAt": "2026-12-03T17:37:02Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3495"
     },
     {
@@ -141,16 +149,13 @@
       "title": "docs: README names DS-Bot v0.3.10 as the pin; the pin is v0.4.3",
       "author": "Birfy",
       "contributionType": "internal",
-      "state": "open",
+      "state": "closed",
       "isPullRequest": false,
       "createdAt": "2026-12-01T09:42:11Z",
-      "closedAt": null,
-      "waitingHours": 55.25254416666667,
-      "comments": 1,
-      "labels": [
-        "agent-ready",
-        "agent-working"
-      ],
+      "closedAt": "2026-12-03T17:36:56Z",
+      "waitingHours": null,
+      "comments": 2,
+      "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3486"
     },
     {
@@ -162,7 +167,7 @@
       "isPullRequest": false,
       "createdAt": "2026-12-01T07:34:06Z",
       "closedAt": null,
-      "waitingHours": 57.38726638888889,
+      "waitingHours": 86.67664277777777,
       "comments": 1,
       "labels": [
         "agent-ready",
@@ -179,7 +184,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-30T16:04:56Z",
       "closedAt": null,
-      "waitingHours": 72.8733775,
+      "waitingHours": 102.16275388888889,
       "comments": 1,
       "labels": [
         "agent-ready",
@@ -196,7 +201,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-30T08:34:38Z",
       "closedAt": null,
-      "waitingHours": 80.3783775,
+      "waitingHours": 109.66775388888888,
       "comments": 0,
       "labels": [
         "agent-working",
@@ -213,7 +218,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-30T08:18:22Z",
       "closedAt": null,
-      "waitingHours": 80.64948861111111,
+      "waitingHours": 109.938865,
       "comments": 0,
       "labels": [
         "agent-task",
@@ -353,7 +358,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-29T12:02:34Z",
       "closedAt": null,
-      "waitingHours": 100.91282194444445,
+      "waitingHours": 130.20219833333334,
       "comments": 1,
       "labels": [
         "agent-ready",
@@ -435,7 +440,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-29T10:04:52Z",
       "closedAt": null,
-      "waitingHours": 102.8744886111111,
+      "waitingHours": 132.163865,
       "comments": 7,
       "labels": [
         "agent-ready",
@@ -593,7 +598,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T10:11:27Z",
       "closedAt": null,
-      "waitingHours": 174.7647663888889,
+      "waitingHours": 204.05414277777777,
       "comments": 1,
       "labels": [
         "agent-task",
@@ -611,7 +616,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T09:14:41Z",
       "closedAt": null,
-      "waitingHours": 175.7108775,
+      "waitingHours": 205.0002538888889,
       "comments": 1,
       "labels": [
         "agent-task",
@@ -629,7 +634,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-26T04:07:49Z",
       "closedAt": null,
-      "waitingHours": 180.82532194444445,
+      "waitingHours": 210.11469833333334,
       "comments": 0,
       "labels": [
         "agent-task",
@@ -708,7 +713,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T09:20:30Z",
       "closedAt": null,
-      "waitingHours": 223.61393305555555,
+      "waitingHours": 252.90330944444443,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3367"
@@ -778,7 +783,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T08:20:40Z",
       "closedAt": null,
-      "waitingHours": 224.61115527777778,
+      "waitingHours": 253.90053166666667,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3359"
@@ -792,7 +797,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T07:53:11Z",
       "closedAt": null,
-      "waitingHours": 225.06921083333333,
+      "waitingHours": 254.3585872222222,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3357"
@@ -820,7 +825,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T07:33:56Z",
       "closedAt": null,
-      "waitingHours": 225.39004416666666,
+      "waitingHours": 254.67942055555557,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3354"
@@ -834,7 +839,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-24T02:00:41Z",
       "closedAt": null,
-      "waitingHours": 230.94421083333333,
+      "waitingHours": 260.23358722222224,
       "comments": 3,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/issues/3352"
@@ -1356,7 +1361,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-21T02:49:05Z",
       "closedAt": null,
-      "waitingHours": 302.13754416666666,
+      "waitingHours": 331.42692055555557,
       "comments": 3,
       "labels": [
         "needs-human"
@@ -2518,7 +2523,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:33Z",
       "closedAt": null,
-      "waitingHours": 417.6130997222222,
+      "waitingHours": 446.9024761111111,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2555,7 +2560,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:31Z",
       "closedAt": null,
-      "waitingHours": 417.61365527777775,
+      "waitingHours": 446.90303166666666,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2574,7 +2579,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:30Z",
       "closedAt": null,
-      "waitingHours": 417.61393305555555,
+      "waitingHours": 446.90330944444446,
       "comments": 3,
       "labels": [
         "enhancement",
@@ -2668,7 +2673,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T07:20:24Z",
       "closedAt": null,
-      "waitingHours": 417.6155997222222,
+      "waitingHours": 446.9049761111111,
       "comments": 4,
       "labels": [
         "enhancement",
@@ -2740,7 +2745,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-16T04:03:36Z",
       "closedAt": null,
-      "waitingHours": 420.89559972222224,
+      "waitingHours": 450.1849761111111,
       "comments": 4,
       "labels": [
         "needs-human"
@@ -3081,7 +3086,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-14T01:50:25Z",
       "closedAt": null,
-      "waitingHours": 471.1153219444444,
+      "waitingHours": 500.40469833333333,
       "comments": 30,
       "labels": [
         "agent-pr"
@@ -8493,7 +8498,7 @@
       "isPullRequest": false,
       "createdAt": "2026-11-04T02:01:23Z",
       "closedAt": null,
-      "waitingHours": 710.9325441666666,
+      "waitingHours": 740.2219205555556,
       "comments": 1,
       "labels": [
         "bug",
@@ -22803,7 +22808,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-21T02:15:52Z",
       "closedAt": null,
-      "waitingHours": 1046.6911552777779,
+      "waitingHours": 1075.9805316666666,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -22852,7 +22857,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-21T02:03:34Z",
       "closedAt": null,
-      "waitingHours": 1046.8961552777778,
+      "waitingHours": 1076.1855316666667,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -23298,7 +23303,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-20T06:54:42Z",
       "closedAt": null,
-      "waitingHours": 1066.0439330555555,
+      "waitingHours": 1095.3333094444445,
       "comments": 2,
       "labels": [
         "enhancement",
@@ -23833,7 +23838,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-19T13:50:30Z",
       "closedAt": null,
-      "waitingHours": 1083.1139330555557,
+      "waitingHours": 1112.4033094444444,
       "comments": 13,
       "labels": [
         "enhancement",
@@ -24524,7 +24529,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-18T13:50:02Z",
       "closedAt": null,
-      "waitingHours": 1107.1217108333333,
+      "waitingHours": 1136.4110872222222,
       "comments": 10,
       "labels": [
         "enhancement",
@@ -26701,7 +26706,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T16:15:48Z",
       "closedAt": null,
-      "waitingHours": 1200.6922663888888,
+      "waitingHours": 1229.9816427777778,
       "comments": 4,
       "labels": [
         "enhancement",
@@ -27154,7 +27159,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:29:38Z",
       "closedAt": null,
-      "waitingHours": 1208.4617108333334,
+      "waitingHours": 1237.7510872222222,
       "comments": 0,
       "labels": [
         "enhancement",
@@ -27172,7 +27177,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:29:37Z",
       "closedAt": null,
-      "waitingHours": 1208.461988611111,
+      "waitingHours": 1237.751365,
       "comments": 0,
       "labels": [
         "enhancement",
@@ -27204,7 +27209,7 @@
       "isPullRequest": false,
       "createdAt": "2026-10-14T08:26:31Z",
       "closedAt": null,
-      "waitingHours": 1208.5136552777778,
+      "waitingHours": 1237.8030316666666,
       "comments": 0,
       "labels": [
         "enhancement",

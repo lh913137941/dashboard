@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-03T16:57:20.159Z",
+  "generatedAt": "2026-12-04T22:14:41.914Z",
   "items": [
+    {
+      "number": 3506,
+      "title": "runtime image: name the pinned upstream version in the description label",
+      "author": "Birfy",
+      "contributionType": "internal",
+      "state": "merged",
+      "isDraft": false,
+      "createdAt": "2026-12-03T17:10:07Z",
+      "mergedAt": "2026-12-03T17:32:20Z",
+      "closedAt": "2026-12-03T17:32:21Z",
+      "waitingHours": null,
+      "comments": 1,
+      "labels": [
+        "risk:T3"
+      ],
+      "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3506"
+    },
     {
       "number": 3505,
       "title": "docs/upstream: drop the repeated component prefix from the manifest key",
@@ -1412,7 +1429,7 @@
       "createdAt": "2026-11-25T03:01:23Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 205.93254416666667,
+      "waitingHours": 235.22192055555556,
       "comments": 0,
       "labels": [],
       "url": "https://github.com/ThinkFlowLab/FlyBot/pull/3382"
@@ -1638,7 +1655,7 @@
       "createdAt": "2026-11-24T08:06:43Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 224.84365527777777,
+      "waitingHours": 254.13303166666665,
       "comments": 3,
       "labels": [
         "risk:T2"
@@ -1672,7 +1689,7 @@
       "createdAt": "2026-11-24T04:08:01Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 228.82198861111112,
+      "waitingHours": 258.111365,
       "comments": 3,
       "labels": [
         "risk:T2"
@@ -3668,7 +3685,7 @@
       "createdAt": "2026-11-16T07:11:23Z",
       "mergedAt": null,
       "closedAt": null,
-      "waitingHours": 417.7658775,
+      "waitingHours": 447.0552538888889,
       "comments": 1,
       "labels": [
         "risk:T3"

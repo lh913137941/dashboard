@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T16:57:20.159Z",
+  "generatedAt": "2026-12-04T22:14:41.914Z",
   "items": [
     {
       "login": "FayeSpica",
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-11-01T18:11:13Z",
-      "lastContributionAt": "2026-12-03T16:52:55Z",
-      "pulls": 71,
+      "lastContributionAt": "2026-12-04T19:06:08Z",
+      "pulls": 80,
       "issues": 51,
       "reviews": 0
     },
@@ -16,8 +16,8 @@
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-10-31T07:23:26Z",
-      "lastContributionAt": "2026-11-29T01:52:55Z",
-      "pulls": 31,
+      "lastContributionAt": "2026-12-03T19:42:12Z",
+      "pulls": 32,
       "issues": 84,
       "reviews": 0
     },
@@ -26,8 +26,8 @@
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-11-01T15:47:10Z",
-      "lastContributionAt": "2026-12-03T15:11:42Z",
-      "pulls": 43,
+      "lastContributionAt": "2026-12-04T15:22:16Z",
+      "pulls": 45,
       "issues": 15,
       "reviews": 0
     },
@@ -36,8 +36,8 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-11-10T13:44:29Z",
-      "lastContributionAt": "2026-12-03T15:19:45Z",
-      "pulls": 23,
+      "lastContributionAt": "2026-12-04T15:08:10Z",
+      "pulls": 24,
       "issues": 30,
       "reviews": 0
     },
@@ -52,6 +52,16 @@
       "reviews": 0
     },
     {
+      "login": "Redivesue",
+      "contributionType": "external",
+      "isBot": false,
+      "firstContributionAt": "2026-11-22T10:29:33Z",
+      "lastContributionAt": "2026-12-04T12:55:52Z",
+      "pulls": 6,
+      "issues": 26,
+      "reviews": 0
+    },
+    {
       "login": "princepride",
       "contributionType": "internal",
       "isBot": false,
@@ -59,16 +69,6 @@
       "lastContributionAt": "2026-12-03T16:47:58Z",
       "pulls": 28,
       "issues": 2,
-      "reviews": 0
-    },
-    {
-      "login": "Redivesue",
-      "contributionType": "external",
-      "isBot": false,
-      "firstContributionAt": "2026-11-22T10:29:33Z",
-      "lastContributionAt": "2026-12-03T16:11:15Z",
-      "pulls": 5,
-      "issues": 23,
       "reviews": 0
     },
     {
@@ -116,9 +116,9 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-11-07T17:55:54Z",
-      "lastContributionAt": "2026-12-03T13:44:08Z",
-      "pulls": 11,
-      "issues": 3,
+      "lastContributionAt": "2026-12-04T09:32:01Z",
+      "pulls": 12,
+      "issues": 4,
       "reviews": 0
     },
     {
@@ -136,9 +136,9 @@
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-11-09T10:03:42Z",
-      "lastContributionAt": "2026-11-22T04:31:26Z",
+      "lastContributionAt": "2026-12-04T11:32:18Z",
       "pulls": 9,
-      "issues": 3,
+      "issues": 4,
       "reviews": 0
     },
     {
@@ -146,9 +146,9 @@
       "contributionType": "internal",
       "isBot": false,
       "firstContributionAt": "2026-10-30T03:30:08Z",
-      "lastContributionAt": "2026-11-27T06:43:03Z",
+      "lastContributionAt": "2026-12-04T01:18:08Z",
       "pulls": 6,
-      "issues": 5,
+      "issues": 6,
       "reviews": 0
     },
     {
@@ -169,6 +169,16 @@
       "lastContributionAt": "2026-11-27T14:04:14Z",
       "pulls": 4,
       "issues": 4,
+      "reviews": 0
+    },
+    {
+      "login": "twu3202",
+      "contributionType": "external",
+      "isBot": false,
+      "firstContributionAt": "2026-11-09T01:58:25Z",
+      "lastContributionAt": "2026-12-04T04:15:16Z",
+      "pulls": 5,
+      "issues": 2,
       "reviews": 0
     },
     {
@@ -197,16 +207,6 @@
       "isBot": false,
       "firstContributionAt": "2026-11-01T14:40:14Z",
       "lastContributionAt": "2026-12-02T04:21:09Z",
-      "pulls": 3,
-      "issues": 2,
-      "reviews": 0
-    },
-    {
-      "login": "twu3202",
-      "contributionType": "external",
-      "isBot": false,
-      "firstContributionAt": "2026-11-09T01:58:25Z",
-      "lastContributionAt": "2026-11-10T09:41:01Z",
       "pulls": 3,
       "issues": 2,
       "reviews": 0
@@ -322,12 +322,42 @@
       "reviews": 0
     },
     {
+      "login": "yelinyao2007",
+      "contributionType": "external",
+      "isBot": false,
+      "firstContributionAt": "2026-11-29T16:21:41Z",
+      "lastContributionAt": "2026-12-04T14:03:40Z",
+      "pulls": 1,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
+      "login": "dongzhi-pan",
+      "contributionType": "external",
+      "isBot": false,
+      "firstContributionAt": "2026-12-04T05:33:21Z",
+      "lastContributionAt": "2026-12-04T06:11:01Z",
+      "pulls": 1,
+      "issues": 1,
+      "reviews": 0
+    },
+    {
       "login": "unicorn1125",
       "contributionType": "external",
       "isBot": false,
       "firstContributionAt": "2026-11-10T01:03:27Z",
       "lastContributionAt": "2026-11-10T02:02:22Z",
       "pulls": 2,
+      "issues": 0,
+      "reviews": 0
+    },
+    {
+      "login": "fcy222fcy",
+      "contributionType": "external",
+      "isBot": false,
+      "firstContributionAt": "2026-12-04T02:33:49Z",
+      "lastContributionAt": "2026-12-04T02:33:49Z",
+      "pulls": 1,
       "issues": 0,
       "reviews": 0
     },
@@ -409,16 +439,6 @@
       "lastContributionAt": "2026-11-07T12:35:39Z",
       "pulls": 1,
       "issues": 0,
-      "reviews": 0
-    },
-    {
-      "login": "yelinyao2007",
-      "contributionType": "external",
-      "isBot": false,
-      "firstContributionAt": "2026-11-29T16:21:41Z",
-      "lastContributionAt": "2026-11-29T16:21:41Z",
-      "pulls": 0,
-      "issues": 1,
       "reviews": 0
     },
     {

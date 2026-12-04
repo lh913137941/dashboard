@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-12-03T16:57:20.159Z",
+  "generatedAt": "2026-12-04T22:14:41.914Z",
   "repo": {
-    "stars": 530,
-    "forks": 64,
+    "stars": 557,
+    "forks": 68,
     "watchers": 0,
-    "openIssuesAndPrs": 246
+    "openIssuesAndPrs": 252
   },
   "contributors": {
-    "total": 44,
-    "activeLast30d": 44,
-    "newLast30d": 34,
+    "total": 46,
+    "activeLast30d": 46,
+    "newLast30d": 35,
     "composition": {
       "internal": 11,
-      "external": 33,
+      "external": 35,
       "unknown": 0
     }
   },
   "pulls": {
-    "total": 363,
-    "open": 72,
-    "merged": 268,
+    "total": 383,
+    "open": 74,
+    "merged": 286,
     "closedUnmerged": 23,
     "composition": {
-      "internal": 236,
-      "external": 127,
+      "internal": 248,
+      "external": 135,
       "unknown": 0
     }
   },
   "issues": {
-    "total": 300,
-    "open": 174,
-    "closed": 126,
+    "total": 307,
+    "open": 178,
+    "closed": 129,
     "composition": {
-      "internal": 199,
-      "external": 101,
+      "internal": 200,
+      "external": 107,
       "unknown": 0
     },
     "longOpen": {
       "thresholdDays": 30,
-      "count": 4,
+      "count": 13,
       "items": [
         {
           "number": 14,
           "title": "[feat] Unified projects: connect assistant chat and shared project context",
           "author": "hsliuustc0106",
           "createdAt": "2026-11-02T01:53:48Z",
-          "waitingHours": 759.0589330555556,
+          "waitingHours": 788.3483094444445,
           "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/14"
         },
         {
@@ -53,7 +53,7 @@
           "title": "[feat] Agent: complete editing and video delivery entry points for the release",
           "author": "hsliuustc0106",
           "createdAt": "2026-11-02T01:53:56Z",
-          "waitingHours": 759.0567108333333,
+          "waitingHours": 788.3460872222222,
           "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/15"
         },
         {
@@ -61,7 +61,7 @@
           "title": "[release] Establish repeatable automated checks for release candidates",
           "author": "hsliuustc0106",
           "createdAt": "2026-11-02T01:54:14Z",
-          "waitingHours": 759.0517108333333,
+          "waitingHours": 788.3410872222222,
           "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/17"
         },
         {
@@ -69,8 +69,80 @@
           "title": "[RFC] agent: 复用成熟 Runtime 的 Skill 与 Harness 能力",
           "author": "FayeSpica",
           "createdAt": "2026-11-02T06:54:18Z",
-          "waitingHours": 754.0505997222223,
+          "waitingHours": 783.3399761111111,
           "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/33"
+        },
+        {
+          "number": 71,
+          "title": "[validate] harness: Default (bundled OpenCode) default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:09Z",
+          "waitingHours": 734.8258094444444,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/71"
+        },
+        {
+          "number": 72,
+          "title": "[validate] harness: OpenCode CLI default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:11Z",
+          "waitingHours": 734.8252538888889,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/72"
+        },
+        {
+          "number": 73,
+          "title": "[validate] harness: Codex default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:13Z",
+          "waitingHours": 734.8246983333333,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/73"
+        },
+        {
+          "number": 74,
+          "title": "[validate] harness: Claude Code default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:15Z",
+          "waitingHours": 734.8241427777778,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/74"
+        },
+        {
+          "number": 75,
+          "title": "[validate] harness: JiuwenSwarm default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:17Z",
+          "waitingHours": 734.8235872222223,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/75"
+        },
+        {
+          "number": 76,
+          "title": "[validate] harness: DeepSeek Harness (dsh ACP) default-availability acceptance",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:20Z",
+          "waitingHours": 734.8227538888889,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/76"
+        },
+        {
+          "number": 77,
+          "title": "[validate] harness: compare engines on the same task (community, after open source)",
+          "author": "hsliuustc0106",
+          "createdAt": "2026-11-04T07:25:24Z",
+          "waitingHours": 734.8216427777778,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/77"
+        },
+        {
+          "number": 85,
+          "title": "[RFC] Ready for External Agents: Easy-to-Use Integration",
+          "author": "FayeSpica",
+          "createdAt": "2026-11-04T11:56:38Z",
+          "waitingHours": 730.3010872222222,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/85"
+        },
+        {
+          "number": 87,
+          "title": "[feat] 时间线：支持可编辑字幕与文字叠加",
+          "author": "wuzhf9",
+          "createdAt": "2026-11-04T12:29:22Z",
+          "waitingHours": 729.7555316666667,
+          "url": "https://github.com/ThinkFlowLab/OpenDirector/issues/87"
         }
       ]
     }
