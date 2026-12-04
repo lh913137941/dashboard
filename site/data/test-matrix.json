@@ -1,9 +1,9 @@
 {
  "schema": "digitalmate/test-matrix@1",
- "generatedAt": "2026-12-03T12:06:03.636Z",
+ "generatedAt": "2026-12-04T08:12:17.989Z",
  "source": {
   "repository": "openJiuwen-ai/DigitalMate",
-  "main": "87e30ce7",
+  "main": "3a288261",
   "refs": [
    {
     "label": "test/st-complete-coverage",
@@ -25,16 +25,16 @@
   "e2e": 27
  },
  "nightly": {
-  "createdAt": "2026-12-03T06:00:52Z",
-  "url": "https://github.com/openJiuwen-ai/DigitalMate/actions/runs/47046807308",
+  "createdAt": "2026-12-04T06:00:47Z",
+  "url": "https://github.com/openJiuwen-ai/DigitalMate/actions/runs/47278040681",
   "jobs": {
    "Update HK DigitalMate (latest main)": "success",
    "Finalize archived REMINDER evidence": "skipped",
    "E2E (all)": "failure",
    "DigitalMate ST (Windows)": "failure",
    "Bench (full) / Bench (all)": "failure",
-   "Nightly report": "success",
    "DigitalMate ST live-wire (Windows)": "failure",
+   "Nightly report": "success",
    "DigitalMate ST component (Windows)": "failure"
   }
  },
@@ -78,14 +78,14 @@
  "summary": {
   "layers": {
    "UT": {
-    "cases": 341,
-    "tests": 3742,
+    "cases": 344,
+    "tests": 3805,
     "byStatus": {
-     "ci_lane": 341
+     "ci_lane": 344
     },
     "bySuite": {},
     "byImpl": {
-     "main": 341
+     "main": 344
     }
    },
    "REG": {
@@ -671,7 +671,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 5,
+   "tests": 10,
    "layer": "UT",
    "id": "arkts-no-structural-typing-guard.test.mjs",
    "title": "arkts",
@@ -2624,7 +2624,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 36,
+   "tests": 37,
    "layer": "UT",
    "id": "digitalmate-device-st.test.mjs",
    "title": "digitalmate",
@@ -3779,7 +3779,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 1,
+   "tests": 2,
    "layer": "UT",
    "id": "digitalmate-suggestion-st.test.mjs",
    "title": "digitalmate",
@@ -5459,6 +5459,27 @@
    "evidence": null,
    "issue": null,
    "note": "",
+   "tests": 7,
+   "layer": "UT",
+   "id": "mobile-artifact-center.test.mjs",
+   "title": "mobile",
+   "module": "mobile",
+   "file": "tests/unit/mobile-artifact-center.test.mjs",
+   "impl": "main",
+   "status": "ci_lane",
+   "lane": "ut.yml"
+  },
+  {
+   "priority": null,
+   "owner": null,
+   "planId": null,
+   "suite": null,
+   "dependency": "",
+   "dependencyTags": [],
+   "prs": [],
+   "evidence": null,
+   "issue": null,
+   "note": "",
    "tests": 5,
    "layer": "UT",
    "id": "mobile-bee-activity.test.mjs",
@@ -5507,6 +5528,27 @@
    "title": "mobile",
    "module": "mobile",
    "file": "tests/unit/mobile-bee-presentation.test.mjs",
+   "impl": "main",
+   "status": "ci_lane",
+   "lane": "ut.yml"
+  },
+  {
+   "priority": null,
+   "owner": null,
+   "planId": null,
+   "suite": null,
+   "dependency": "",
+   "dependencyTags": [],
+   "prs": [],
+   "evidence": null,
+   "issue": null,
+   "note": "",
+   "tests": 10,
+   "layer": "UT",
+   "id": "mobile-beebou-working-state.test.mjs",
+   "title": "mobile",
+   "module": "mobile",
+   "file": "tests/unit/mobile-beebou-working-state.test.mjs",
    "impl": "main",
    "status": "ci_lane",
    "lane": "ut.yml"
@@ -5879,12 +5921,33 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 12,
+   "tests": 15,
    "layer": "UT",
    "id": "mobile-file-view-sync.test.mjs",
    "title": "mobile",
    "module": "mobile",
    "file": "tests/unit/mobile-file-view-sync.test.mjs",
+   "impl": "main",
+   "status": "ci_lane",
+   "lane": "ut.yml"
+  },
+  {
+   "priority": null,
+   "owner": null,
+   "planId": null,
+   "suite": null,
+   "dependency": "",
+   "dependencyTags": [],
+   "prs": [],
+   "evidence": null,
+   "issue": null,
+   "note": "",
+   "tests": 18,
+   "layer": "UT",
+   "id": "mobile-hive-availability.test.mjs",
+   "title": "mobile",
+   "module": "mobile",
+   "file": "tests/unit/mobile-hive-availability.test.mjs",
    "impl": "main",
    "status": "ci_lane",
    "lane": "ut.yml"
@@ -6005,7 +6068,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 12,
+   "tests": 15,
    "layer": "UT",
    "id": "mobile-home-stop-ui.test.mjs",
    "title": "mobile",
@@ -6047,7 +6110,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 6,
+   "tests": 11,
    "layer": "UT",
    "id": "mobile-interaction-actions.test.mjs",
    "title": "mobile",
@@ -6194,7 +6257,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 7,
+   "tests": 9,
    "layer": "UT",
    "id": "mobile-p13-interaction-cards.test.mjs",
    "title": "mobile",
@@ -6467,7 +6530,7 @@
    "evidence": null,
    "issue": null,
    "note": "",
-   "tests": 11,
+   "tests": 19,
    "layer": "UT",
    "id": "mobile-skill-center.test.mjs",
    "title": "mobile",
