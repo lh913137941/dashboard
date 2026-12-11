@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const src=readFileSync(new URL('../single-repo/static/production-metrics/app.js',import.meta.url),'utf8');
 const part=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
 const c=vm.createContext({});
-vm.runInContext(`const state={traceFilter:'all'}; const esc=(v)=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'); const fmtDuration=(v)=>v+'ms'; const fmtDateTime=String;`+part('function slowTraceCandidates(doc)', 'function renderRequestTraces(doc)')+';globalThis.rows=traceRows;globalThis.html=traceHtml;globalThis.available=availableTraceCandidates;globalThis.state=state;',c);
+vm.runInContext(`const state={traceFilter:'all'}; const esc=(v)=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'); const fmtDuration=(v)=>v+'ms'; const fmtDateTime=String;`+part('function slowTraceCandidates(doc)', 'function renderRequestTraces(doc)')+';globalThis.rows=traceRows;globalThis.html=traceHtml;globalThis.available=availableTraceCandidates;globalThis.perfetto=tracePerfettoEvents;globalThis.state=state;',c);
 const incident={scope:'local',gateway:1000,user_event_ms:20,final_ms:990,tools:[{index:1,name:'bash',start_ms:100,duration_ms:500,success:false,summary:'超时',result_chars:10}],models:[{index:1,time_ms:99,input_tokens:30,cache_read_tokens:20,cache_miss_tokens:10}]};
 test('native spans render actual model and nested phase intervals on their own root clock',()=>{
  const item={scope:'cloud',gateway:3000,native_trajectory:{duration_ms:2000,root_span_id:'a',spans:[
@@ -102,7 +102,7 @@ test('lane overview does not align absent client or ADX timestamps to the native
   {span_id:'d',parent_span_id:'a',kind:'event',label:'记录点',start_ms:1000,duration_ms:0}]}};
  c.state.traceDisplay='native';c.state.traceFilter='all';
  const html=c.html(item);
- for(const label of ['端云请求总图','鸿蒙端侧','ADX Gateway · 建连','ADX Gateway · 转发','用户沙箱 · WorkSwarm','本记录未采集','独立时间轴']) assert.ok(html.includes(label));
+ for(const label of ['端云请求总图','鸿蒙端侧','ADX Gateway · 建连','ADX Gateway · 转发','用户沙箱 · WorkSwarm','未采集','独立时间轴']) assert.ok(html.includes(label));
  assert.match(html,/class="trace-branch" open/);
  assert.match(html,/left:2\.500%;width:5\.000%/);
  assert.match(html,/trace-event trace-point/);
@@ -114,4 +114,44 @@ test('lane overview does not align absent client or ADX timestamps to the native
  assert.match(filtered,/模型调用/);
  assert.doesNotMatch(filtered,/输入准备/);
  c.state.traceFilter='all';
+});
+
+test('client and gateway evidence render on their own clocks',()=>{
+ const item={scope:'cloud',gateway:12000,
+  client_timeline:{first_bee_ms:12235,final_reply_ms:12400,frames_received:1,frames_expected:2,clock_error_ms:22},
+  gateway_timeline:{connect_ms:50.847,note:'Gateway 仅开启建连观测，本次未采集消息帧。'},
+  native_trajectory:{duration_ms:12000,root_span_id:'a',spans:[
+   {span_id:'b',parent_span_id:'a',kind:'model',label:'正常轮模型调用',start_ms:1000,duration_ms:2367}]}};
+ c.state.traceDisplay='native';c.state.traceFilter='all';
+ const html=c.html(item);
+ assert.match(html,/12\.235 s/);
+ assert.match(html,/50\.847 ms/);
+ assert.match(html,/已采结果帧 <b>1 \/ 2<\/b>/);
+ assert.match(html,/已对齐至端侧请求发出/);
+ assert.match(html,/Gateway 仅开启建连观测/);
+ assert.match(html,/独立时间轴/);
+ const events=c.perfetto(c.rows(item),'req-1');
+ assert.equal(events[0].ph,'X');
+ assert.equal(events[0].pid,1);
+ assert.ok(events.every((event)=>Number.isFinite(event.ts)&&Number.isFinite(event.dur)));
+});
+
+test('views switch without losing the request evidence',()=>{
+ const item={scope:'cloud',gateway:3000,native_trajectory:{duration_ms:2000,root_span_id:'a',spans:[
+  {span_id:'b',parent_span_id:'a',kind:'model',label:'模型调用',start_ms:100,duration_ms:800},
+  {span_id:'c',parent_span_id:'a',kind:'tool',label:'工具调用',start_ms:900,duration_ms:300}]}};
+ c.state.traceDisplay='native';c.state.traceFilter='all';
+ for (const view of ['waterfall','flame','hotspots','boundaries','coverage']) {
+  c.state.traceView=view;
+  const html=c.html(item);
+  assert.match(html,new RegExp(`data-trace-view="${view}"`));
+  assert.match(html,/端云请求总图/);
+ }
+ c.state.traceView='hotspots';
+ assert.match(c.html(item),/模型调用/);
+ c.state.traceView='boundaries';
+ assert.match(c.html(item),/beebou_server_spans/);
+ c.state.traceView='coverage';
+ assert.match(c.html(item),/端侧校时误差上限/);
+ c.state.traceView='overview';
 });

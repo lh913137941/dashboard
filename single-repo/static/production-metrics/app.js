@@ -16,6 +16,13 @@ const state = {
   model: null,
   hashModel: null,
   view: 'cases',
+  traceView: 'overview',
+  traceDisplay: 'native',
+  traceFilter: 'all',
+  traceId: '',
+  traceCandidates: [],
+  currentTraceRows: [],
+  currentTraceItem: null,
   rangeDays: 0,
   granularity: 'daily',
   tokenVisibility: {
@@ -3923,36 +3930,233 @@ function traceRows(item, display = 'native') {
   return rows;
 }
 
-function traceMissingLanes() {
-  const lane = (kind, title, labels) => `<div class="trace-lane-header trace-lane-${kind}"><span>${title}</span><span class="trace-clock-note">暂无可定位数据</span></div>${labels.map(label => `<div class="trace-gap-row"><span>${label}</span><span class="trace-gap-status">本记录未采集</span></div>`).join('')}`;
-  return lane('client', '鸿蒙端侧', ['端侧发出请求', '端侧收到首个 Bee 结果', '端侧最终回复开始可见'])
-    + lane('gateway', 'ADX Gateway · 建连', ['Gateway 建连'])
-    + lane('gateway', 'ADX Gateway · 转发', ['Gateway 入站转发', 'Gateway 回传最终答复']);
+function traceNumber(value) {
+  return Number.isFinite(value) && value >= 0 ? value : null;
 }
 
-function traceLaneRows(visible, native, styleFor, filter) {
-  const events = visible.filter(row => row.kind !== 'total');
-  const rowHtml = (row, group = false) => {
-    const attr = `data-trace-row="${row.index}" data-trace-text="${esc(row.label.toLowerCase())}"`;
-    const name = `<span class="trace-event-name" style="padding-left:${16 + Math.min(Math.max((row.depth || 1) - 1, 0), 7) * 12}px"><span>${esc(row.label)}</span><small>${row.duration === 0 ? '时间点' : fmtDuration(row.duration)}</small></span>`;
-    const track = `<span class="trace-event-track"><span class="trace-bar trace-${row.kind}${row.duration === 0 ? ' trace-point' : ''}" style="${styleFor(row)}"></span></span>`;
-    return group
-      ? `<summary class="trace-event-row trace-branch-summary" ${attr}>${name}${track}</summary>`
-      : `<button type="button" class="trace-event-row" ${attr}>${name}${track}</button>`;
+// Axes in the end-to-cloud overview read like the design: milliseconds keep
+// three decimals, longer spans switch to seconds. Do not round away evidence.
+function traceFormatDuration(value) {
+  const ms = Number(value);
+  if (!Number.isFinite(ms)) return '—';
+  return ms < 1000 ? `${ms.toFixed(3)} ms` : `${(ms / 1000).toFixed(3)} s`;
+}
+
+function traceEvidence(item) {
+  const client = item?.client_timeline && typeof item.client_timeline === 'object' ? item.client_timeline : {};
+  const gateway = item?.gateway_timeline && typeof item.gateway_timeline === 'object' ? item.gateway_timeline : {};
+  const interval = (start, duration) => {
+    const from = traceNumber(start), length = traceNumber(duration);
+    return from !== null && length !== null && length > 0 ? { start: from, duration: length } : null;
   };
-  const result = [];
-  for (let i = 0; i < events.length;) {
-    const row = events[i];
-    let end = i + 1;
-    if (native && filter === 'all' && row.depth === 1) {
-      while (end < events.length && events[end].depth > 1) end++;
-    }
-    if (end > i + 1) {
-      result.push(`<details class="trace-branch" open>${rowHtml(row, true)}${events.slice(i + 1, end).map(child => rowHtml(child)).join('')}</details>`);
-    } else result.push(rowHtml(row));
-    i = end;
+  const first = traceNumber(client.first_bee_ms) ?? traceNumber(item?.client_first_bee_ms);
+  const final = traceNumber(client.final_reply_ms) ?? traceNumber(item?.client_final_reply_ms);
+  return {
+    client: {
+      present: first !== null || final !== null,
+      request: traceNumber(client.request_ms) ?? 0,
+      first,
+      final,
+      clockError: traceNumber(client.clock_error_ms) ?? traceNumber(item?.client_clock_error_ms),
+      framesReceived: traceNumber(client.frames_received),
+      framesExpected: traceNumber(client.frames_expected),
+      observedUntil: traceNumber(client.observed_until_ms),
+    },
+    connect: interval(gateway.connect_start_ms ?? 0, gateway.connect_ms ?? item?.gateway_connect_ms),
+    uplink: interval(gateway.uplink_start_ms, gateway.uplink_duration_ms),
+    downlink: interval(gateway.downlink_start_ms, gateway.downlink_duration_ms),
+    note: typeof gateway.note === 'string' ? gateway.note : '',
+  };
+}
+
+function traceRowHtml(row, total, depth = 0) {
+  const index = row.index;
+  const attributes = `data-trace-row="${index}" data-trace-text="${esc(String(row.label).toLowerCase())}"`;
+  const indent = row.depth && row.depth > 1 ? Math.min(row.depth - 1, 6) : 0;
+  const label = `<span class="trace-row-label">${esc(row.label)}</span>`;
+  const duration = row.durationText === undefined
+    ? (Number.isFinite(row.duration) && row.duration > 0 && !row.children && row.kind !== 'phase' && row.kind !== 'agent' ? `<small>${esc(traceFormatDuration(row.duration))}</small>` : '')
+    : (row.durationText ? `<small>${esc(row.durationText)}</small>` : '');
+  const name = `<span class="trace-row-name"${indent ? ` style="padding-left:${12 + indent * 14}px"` : ''}>${label}${duration}</span>`;
+  let track = '<span class="trace-row-track"></span>';
+  if (row.status) {
+    track = `<span class="trace-row-track"><span class="trace-row-status">${esc(row.status)}</span></span>`;
+  } else if (Number.isFinite(row.start) && Number.isFinite(row.duration)) {
+    const style = row.duration === 0
+      ? `left:${(100 * row.start / total).toFixed(3)}%;`
+      : `left:${(100 * row.start / total).toFixed(3)}%;width:${(100 * row.duration / total).toFixed(3)}%`;
+    const bar = `trace-bar trace-${row.kind}${row.duration === 0 ? ' trace-point' : ''}`;
+    track = `<span class="trace-row-track"><i class="${bar}" style="${style}"></i></span>`;
   }
-  return result.join('');
+  const classes = ['trace-row'];
+  if (row.children) classes.push('trace-row-phase');
+  if (row.status) classes.push('trace-row-gap');
+  const className = classes.join(' ');
+  if (row.children) {
+    return `<details class="trace-branch" open><summary class="${className}" ${attributes}>${name}${track}</summary>`
+      + `${row.children.map((child) => traceRowHtml(child, total)).join('')}</details>`;
+  }
+  if (row.status || row.static) return `<div class="${className}">${name}${track}</div>`;
+  if (row.kind === 'phase' || row.kind === 'agent') {
+    return `<details class="trace-branch"><summary class="${className} trace-row-phase" ${attributes}>${name}${track}</summary>`
+      + '<p class="trace-lane-note">该阶段没有采样子跨度，仅显示阶段区间。</p></details>';
+  }
+  return `<button type="button" class="${className}" ${attributes}>${name}${track}</button>`;
+}
+
+function traceAxis(total) {
+  if (!(Number.isFinite(total) && total > 0)) return '<div class="trace-lane-axis trace-lane-axis-empty"><span>暂无定位数据</span></div>';
+  const ticks = [0, .25, .5, .75, 1].map((fraction) => `<span>${esc(fraction === 0 ? '0 ms' : traceFormatDuration(total * fraction))}</span>`).join('');
+  return `<div class="trace-lane-axis">${ticks}</div>`;
+}
+
+function traceLaneHtml(lane) {
+  const total = Number.isFinite(lane.total) && lane.total > 0 ? lane.total : 0;
+  const body = lane.rows.map((row) => row.note
+    ? `<p class="trace-lane-note">${esc(row.note)}</p>`
+    : traceRowHtml(row, total || 1)).join('');
+  const bodyClass = lane.key === 'sandbox' ? 'trace-event-list' : 'trace-lane-body';
+  return `<section class="trace-lane trace-lane-${lane.key}"><header class="trace-lane-head">`
+    + `<div class="trace-lane-title"><span>${esc(lane.title)}</span>${lane.subtitle ? `<small>${esc(lane.subtitle)}</small>` : ''}</div>`
+    + `${traceAxis(total)}</header><div class="${bodyClass}">${body}</div></section>`;
+}
+
+function traceSandboxRows(item, native, visible) {
+  const events = visible.filter((row) => row.kind !== 'total');
+  const grouped = [];
+  for (let index = 0; index < events.length;) {
+    const row = events[index];
+    let end = index + 1;
+    if (row.depth === 1) while (end < events.length && events[end].depth > 1) end += 1;
+    if (end > index + 1) {
+      grouped.push({...row, children: events.slice(index + 1, end).map((child) => ({...child}))});
+    } else grouped.push({...row});
+    index = end;
+  }
+  return grouped;
+}
+
+function traceLanes(item, native, visible, total) {
+  const ev = traceEvidence(item);
+  const lanes = [];
+  const clientEnd = Math.max(ev.client.request, ev.client.first ?? 0, ev.client.final ?? 0, ev.client.observedUntil ?? 0);
+  const clientTotal = ev.client.present ? Math.max(clientEnd, 1) : 0;
+  const clientRows = [];
+  if (ev.client.present) {
+    clientRows.push({label: '端侧发出请求', start: 0, duration: 0, kind: 'event', static: true, durationText: ''});
+    if (ev.client.first !== null) clientRows.push({label: `端侧收到首个 Bee 结果 ${traceFormatDuration(ev.client.first)}`, start: ev.client.first, duration: 0, kind: 'event', static: true});
+    if (ev.client.final !== null) clientRows.push({label: '端侧最终回复开始可见', start: ev.client.final, duration: 0, kind: 'event', static: true});
+    else clientRows.push({label: '端侧最终回复开始可见', status: '未采集'});
+  } else {
+    clientRows.push({label: '端侧发出请求', status: '未采集'});
+    clientRows.push({label: '端侧收到首个 Bee 结果', status: '未采集'});
+    clientRows.push({label: '端侧最终回复开始可见', status: '未采集'});
+  }
+  lanes.push({key: 'client', title: '鸿蒙端侧', subtitle: ev.client.present ? '从实际发出起' : '暂无定位数据', total: clientTotal, rows: clientRows});
+
+  const connectRows = ev.connect
+    ? [{label: `Gateway 建连 ${traceFormatDuration(ev.connect.duration)}`, start: ev.connect.start, duration: ev.connect.duration, kind: 'gateway', static: true, durationText: ''}]
+    : [{label: 'Gateway 建连', status: '暂无定位数据'}];
+  lanes.push({key: 'gateway-connect', title: 'ADX Gateway · 建连', subtitle: '从连接开始起 · 独立时间轴', total: ev.connect?.duration ?? 0, rows: connectRows});
+
+  const forwardRows = [];
+  let forwardTotal = 0;
+  if (ev.uplink) {
+    forwardRows.push({label: `Gateway 入站转发 ${traceFormatDuration(ev.uplink.duration)}`, start: ev.uplink.start, duration: ev.uplink.duration, kind: 'gateway', static: true});
+    forwardTotal = Math.max(forwardTotal, ev.uplink.start + ev.uplink.duration);
+  } else forwardRows.push({label: 'Gateway 入站转发', status: '转发未采集'});
+  if (!ev.uplink && !ev.downlink) {
+    forwardRows.push({note: ev.note || 'Gateway 仅开启建连观测，本次未采集消息帧。可展开总图中的建连记录。'});
+  }
+  if (ev.downlink) {
+    forwardRows.push({label: `Gateway 回传最终答复 ${traceFormatDuration(ev.downlink.duration)}`, start: ev.downlink.start, duration: ev.downlink.duration, kind: 'gateway', static: true});
+    forwardTotal = Math.max(forwardTotal, ev.downlink.start + ev.downlink.duration);
+  } else forwardRows.push({label: 'Gateway 回传最终答复', status: '转发未采集'});
+  lanes.push({key: 'gateway-forward', title: 'ADX Gateway · 转发', subtitle: forwardTotal > 0 ? '独立时间轴' : '', total: forwardTotal, rows: forwardRows});
+
+  const sandboxTotal = Math.max(total, clientTotal);
+  const sandboxRows = traceSandboxRows(item, native, visible);
+  lanes.push({key: 'sandbox', title: ev.client.present ? '用户沙箱 · Beebou / Bee' : '用户沙箱 · WorkSwarm',
+    subtitle: ev.client.present ? '已对齐至端侧请求发出' : (native ? '原生根跨度 · 独立时间轴' : '请求内相对时间 · 独立时间轴'),
+    total: sandboxTotal, rows: sandboxRows});
+  return lanes;
+}
+
+function tracePanelHead(item, total, rows, visible, ev) {
+  const summary = ev.client.first !== null
+    ? `端侧收到首个 Bee 结果 <b>${traceFormatDuration(ev.client.first)}</b>`
+      + (ev.client.framesExpected ? ` · 已采结果帧 <b>${ev.client.framesReceived ?? 0} / ${ev.client.framesExpected}</b>` : '')
+    : '端侧结果帧未采集';
+  return `<div class="trace-panel-head"><h3>端云请求总图</h3><div class="trace-panel-meta">${summary}</div></div>`
+    + '<p class="trace-panel-flow">端侧发出 → Gateway 入站 → 用户沙箱 → Gateway 回传 → 端侧收帧</p>'
+    + `<p class="trace-panel-hint">端侧与沙箱以实际发出为 0，校时误差上限 <b>±${traceFormatDuration(ev.client.clockError ?? 22)}</b>。Gateway 建连使用独立时间轴。点击阶段原位展开，点击子项查看 Span 与执行轨迹明细。</p>`
+    + `<p class="trace-panel-foot">本轮记录 ${esc(fmtDuration(total))} · ${rows.length} 条记录 · 当前 ${visible.length} 条</p>`;
+}
+
+function traceViewRows(visible, total) {
+  const axis = `<div class="trace-waterfall-head"><span>事件</span>${traceAxis(total).replace('trace-lane-axis', 'trace-waterfall-axis')}</div>`;
+  return axis + visible.filter((row) => row.kind !== 'total').map((row) => traceRowHtml(row, total)).join('');
+}
+
+function traceHotspots(item, rows, total) {
+  const groups = new Map();
+  for (const row of rows.slice(1)) {
+    if (!['model', 'tool', 'agent'].includes(row.kind)) continue;
+    const key = `${row.kind}:${row.label}`;
+    const entry = groups.get(key) || {label: row.label, kind: row.kind, count: 0, sum: 0, max: 0};
+    entry.count += 1;
+    entry.sum += row.duration;
+    entry.max = Math.max(entry.max, row.duration);
+    groups.set(key, entry);
+  }
+  const list = [...groups.values()].sort((a, b) => b.sum - a.sum);
+  if (!list.length) return '<p class="empty">该请求没有可关联的模型或工具调用耗时。</p>';
+  return `<div class="table-wrap"><table class="history-table trace-hotspots"><thead><tr><th>阶段</th><th>类型</th><th class="num">次数</th><th class="num">合计</th><th class="num">最长</th><th class="num">占比</th></tr></thead><tbody>`
+    + list.map((row) => `<tr><td>${esc(row.label)}</td><td>${row.kind === 'model' ? '模型调用' : row.kind === 'tool' ? '工具调用' : '运行阶段'}</td><td class="num">${row.count}</td><td class="num">${esc(traceFormatDuration(row.sum))}</td><td class="num">${esc(traceFormatDuration(row.max))}</td><td class="num">${((100 * row.sum / Math.max(total, 1)).toFixed(1))}%</td></tr>`).join('')
+    + '</tbody></table></div>';
+}
+
+function traceBoundaries(item, native, ev) {
+  const spans = Array.isArray(item?.native_trajectory?.spans) ? item.native_trajectory.spans.length : 0;
+  const rows = [
+    ['client_timeline', ev.client.present ? '已采集' : '未采集', ev.client.present ? '端侧发出、首个 Bee 结果与最终回复时序' : '端侧未上报时序，不能用云侧时钟代替'],
+    ['gateway_uplink', ev.uplink ? '已采集' : '未采集', ev.uplink ? 'Gateway 入站转发区间' : '本次只观测到建连，没有消息帧'],
+    ['gateway_downlink', ev.downlink ? '已采集' : '未采集', ev.downlink ? 'Gateway 回传最终答复区间' : '本次只观测到建连，没有消息帧'],
+    ['beebou_server_spans', native ? `已采集 ${spans} 个跨度` : '未采集', native ? 'WorkSwarm 原生根跨度和子跨度' : '没有可用的原生轨迹'],
+    ['client_task_results', item?.client_results_complete === true ? '已采集' : '不完整', item?.client_results_complete === true ? '端侧任务结果帧完整' : '结果帧未集齐，不能据此判断端到端耗时'],
+  ];
+  return '<div class="table-wrap"><table class="history-table trace-boundaries"><thead><tr><th>证据来源</th><th>状态</th><th>说明</th></tr></thead><tbody>'
+    + rows.map(([key, status, note]) => `<tr><td><code>${esc(key)}</code></td><td>${esc(status)}</td><td>${esc(note)}</td></tr>`).join('')
+    + '</tbody></table></div>';
+}
+
+function traceCoverage(item, rows, native, ev) {
+  const spans = Array.isArray(item?.native_trajectory?.spans) ? item.native_trajectory.spans : [];
+  const models = spans.filter((span) => span.kind === 'model').length;
+  const tools = spans.filter((span) => span.kind === 'tool').length;
+  const items = [
+    ['原生跨度', `${spans.length} 个`],
+    ['模型调用', `${models} 个`],
+    ['工具调用', `${tools} 个`],
+    ['端侧结果帧', ev.client.framesExpected ? `${ev.client.framesReceived ?? 0} / ${ev.client.framesExpected}` : '未采集'],
+    ['端侧校时误差上限', `${traceFormatDuration(ev.client.clockError ?? 22)}`],
+    ['轨迹来源', item?.native_trace_source === 'sfs_archive' ? '全量归档' : native ? 'WorkSwarm 原生轨迹' : '请求事件'],
+    ['采集时间', item?.native_trace_observed_at ? fmtDateTime(item.native_trace_observed_at) : '—'],
+  ];
+  return '<dl class="trace-coverage">' + items.map(([key, value]) => `<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('') + '</dl>';
+}
+
+function tracePerfettoEvents(rows, name) {
+  return rows.slice(1).map((row) => ({
+    name: row.label,
+    cat: row.kind,
+    ph: 'X',
+    ts: Math.max(0, row.start) * 1000,
+    dur: Math.max(0, row.duration) * 1000,
+    pid: 1,
+    tid: row.depth || 1,
+    args: {request: name, span_id: row.span_id || '', parent_span_id: row.parent_span_id || ''},
+  }));
 }
 
 function traceHtml(item) {
@@ -3960,44 +4164,81 @@ function traceHtml(item) {
   const rows = traceRows(item, state.traceDisplay);
   if (!rows.length) return '<p class="empty">该请求只记录了标识，暂无可绘制的耗时。</p>';
   state.currentTraceRows = rows;
+  state.currentTraceItem = item;
   const total = rows[0].duration;
   const hasNative = item.scope === 'cloud' && Number.isFinite(item.native_trajectory?.duration_ms)
     && item.native_trajectory.duration_ms > 0 && Array.isArray(item.native_trajectory.spans);
   const native = hasNative && state.traceDisplay !== 'events';
   const filter = state.traceFilter || 'all';
   const visible = rows.map((row, index) => ({...row, index})).filter((row) => row.kind === 'total' || filter === 'all' || (filter === 'tools' && (native ? row.category === 'tool' : ['tool', 'error', 'event', 'first', 'react', 'answer'].includes(row.kind))) || (filter === 'models' && (native ? row.category === 'model' : ['model', 'model-point', 'event'].includes(row.kind))));
-  const styleFor = (row) => `left:${(100 * row.start / total).toFixed(3)}%;width:${(100 * row.duration / total).toFixed(3)}%`;
-  const bars = traceLaneRows(visible, native, styleFor, filter);
-  const filters = [['all', '全部事件'], ['tools', '工具调用'], ['models', native ? '模型调用' : '模型记账']].map(([key, label]) => `<button type="button" class="trace-filter${filter === key ? ' active' : ''}" data-trace-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join('');
-  const ticks = [0, .25, .5, .75, 1].map((fraction) => `<span>${fmtDuration(total * fraction)}</span>`).join('');
-  const hasTools = rows.some((row) => row.kind === 'tool' || row.kind === 'error');
-  const missingPhases = item.scope === 'cloud' && (!Number.isFinite(item.first_token) || !Number.isFinite(item.answer_first));
-  const note = native ? 'WorkSwarm 原生轨迹：以根跨度为时间轴，阶段可嵌套或重叠；不包含完整网关耗时。仅展示脱敏阶段和时间。'
-    : item.scope === 'local' ? '本地云侧历史样例（不属于当前范围的慢请求榜单）：工具区间为调用事件到结果事件的间隔；模型记账只表示时间点，不能当作模型耗时。'
-    : hasTools ? '工具区间为调用事件到结果事件的间隔；采集有文件和大小上限，明细可能不完整；模型调用时间未可靠关联。'
-    : '当前快照没有逐次工具调用时间，暂无法绘制工具明细；思考与工具阶段不等于单次工具调用。';
-  const nativeStatus = !native && item.scope === 'cloud' ? ({
-    read_error: ' 原生轨迹数据库读取失败，当前显示请求事件。',
-    unavailable: ' 原生轨迹尚不可用，当前显示请求事件。',
-    ambiguous: ' 原生轨迹关联存在冲突，当前显示请求事件。',
-  }[item.native_trace_state] || '') : '';
-  const phaseNote = !native && missingPhases ? ' 部分阶段标记未记录，无法绘制对应区间。' : '';
-  const retainedNote = native && typeof item.native_trace_retained_from === 'string'
-    ? ` 原生轨迹沿用 ${fmtDateTime(item.native_trace_retained_from)} 的采集结果。` : '';
-  const archiveNote = native && item.native_trace_source === 'sfs_archive'
-    ? ` 原生跨度来自全量归档，采集于 ${fmtDateTime(item.native_trace_observed_at)}；只读副本一致性未经写入端确认。`
-      + (item.native_trace_retained_span_count > 0 ? ` 含 ${item.native_trace_retained_span_count} 个历史保留跨度。` : '') : '';
+  const ev = traceEvidence(item);
+  const notes = [];
+  if (native) notes.push('WorkSwarm 原生轨迹：以根跨度为时间轴，阶段可嵌套或重叠；不包含完整网关耗时。仅展示脱敏阶段和时间。');
+  else if (item.scope === 'local') notes.push('本地云侧历史样例（不属于当前范围的慢请求榜单）：工具区间为调用事件到结果事件的间隔；模型记账只表示时间点，不能当作模型耗时。');
+  if (!native && item.scope === 'cloud') {
+    const status = {read_error: '原生轨迹数据库读取失败，当前显示请求事件。', unavailable: '原生轨迹尚不可用，当前显示请求事件。', ambiguous: '原生轨迹关联存在冲突，当前显示请求事件。'}[item.native_trace_state];
+    if (status) notes.push(status);
+  }
+  if (native && typeof item.native_trace_retained_from === 'string') notes.push(`原生轨迹沿用 ${fmtDateTime(item.native_trace_retained_from)} 的采集结果。`);
+  if (native && item.native_trace_source === 'sfs_archive') {
+    notes.push(`原生跨度来自全量归档，采集于 ${fmtDateTime(item.native_trace_observed_at)}；只读副本一致性未经写入端确认。`
+      + (item.native_trace_retained_span_count > 0 ? ` 含 ${item.native_trace_retained_span_count} 个历史保留跨度。` : ''));
+  }
+  const noteHtml = notes.length ? `<p class="trace-panel-note">${esc(notes.join(' '))}</p>` : '';
+  const head = tracePanelHead(item, total, rows, visible, ev) + noteHtml;
+  const view = state.traceView || 'overview';
+  const toolbar = '<div class="trace-toolbar"><label class="trace-search"><span class="sr-only">搜索轨迹</span><input id="trace-search" type="search" placeholder="搜索事件或工具" autocomplete="off"></label>'
+    + `<div class="trace-filters" aria-label="轨迹筛选">${[['all', '全部事件'], ['tools', '工具调用'], ['models', native ? '模型调用' : '模型记账']].map(([key, label]) => `<button type="button" class="trace-filter${filter === key ? ' active' : ''}" data-trace-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join('')}</div></div>`;
+  const sourceToggle = hasNative ? `<div class="trace-sources" aria-label="轨迹来源"><button type="button" class="trace-filter${native ? ' active' : ''}" data-trace-display="native" aria-pressed="${native}">原生分层轨迹</button><button type="button" class="trace-filter${!native ? ' active' : ''}" data-trace-display="events" aria-pressed="${!native}">请求阶段与工具事件</button></div>` : '';
   const emptyList = filter === 'models' ? '该请求没有可可靠关联的模型记账记录。' : '当前筛选没有可展示的事件。';
-  return `<div class="trajectory-head"><div><strong>端云请求总图 · 执行轨迹</strong><span class="muted">${fmtDuration(total)} · ${rows.length} 条记录 · 当前 ${visible.length} 条</span></div><p>端侧发出 → Gateway 入站 → 用户沙箱 → Gateway 回传 → 端侧接收。仅依据已采集证据绘制；不同来源时钟未经对齐时不共用时间轴。</p><p>${esc(note + nativeStatus + phaseNote + retainedNote + archiveNote)}</p></div>
-    <div class="trajectory-legend"><span><i class="legend-dot total-dot"></i>本轮运行</span>${native ? '<span><i class="legend-dot phase-dot"></i>运行阶段</span>' : ''}<span><i class="legend-dot event-dot"></i>事件</span><span><i class="legend-dot tool-dot"></i>工具</span><span><i class="legend-dot model-dot"></i>${native ? '模型调用' : '模型记账点'}</span></div>
-    ${hasNative ? `<div class="trajectory-toolbar"><div class="trace-filters" aria-label="轨迹来源"><button type="button" class="trace-filter${native ? ' active' : ''}" data-trace-display="native" aria-pressed="${native}">原生分层轨迹</button><button type="button" class="trace-filter${!native ? ' active' : ''}" data-trace-display="events" aria-pressed="${!native}">请求阶段与工具事件</button></div></div>` : ''}
-    <div class="trajectory-toolbar"><label><span class="sr-only">搜索轨迹</span><input id="trace-search" type="search" placeholder="搜索事件或工具" autocomplete="off"></label><div class="trace-filters" aria-label="轨迹筛选">${filters}</div></div>
-    <div class="trace-lane-scroll" tabindex="0" aria-label="请求时间轴，可横向滚动"><div class="trajectory-table trace-lane-grid">
-      ${traceMissingLanes()}
-      <div class="trajectory-columns trace-lane-header trace-lane-sandbox"><span>${native ? '用户沙箱 · WorkSwarm' : item.scope === 'local' ? '用户沙箱 · 历史样例' : '云侧请求事件'} <small>${native ? '原生根跨度' : '请求内相对时间'} · 独立时间轴</small></span><span class="trajectory-ticks">${ticks}</span></div>
-      <details class="trace-group" open><summary class="trace-root-row"><span>${esc(rows[0].label)} <small>${fmtDuration(total)} · ${visible.length - 1} 条</small></span><span class="trace-root-track"><span class="trace-bar trace-total"></span></span></summary><div class="trace-event-list">${bars || `<p class="trace-empty">${esc(emptyList)}</p>`}</div></details>
-    </div></div>
-    <div id="trace-detail" class="trace-detail" aria-live="polite">点击一条事件查看时间和指标。</div>`;
+  let body;
+  if (view === 'waterfall') body = `<div class="trace-view">${traceViewRows(visible, total) || `<p class="trace-empty">${esc(emptyList)}</p>`}</div>`;
+  else if (view === 'flame') body = `<div class="trace-view">${traceLaneHtml({key: 'sandbox', title: native ? 'WorkSwarm 原生火焰图' : '请求阶段与工具事件', subtitle: '按深度缩进，宽度为该阶段耗时', total, rows: traceSandboxRows(item, native, visible)})}</div>`;
+  else if (view === 'hotspots') body = `<div class="trace-view">${traceHotspots(item, visible.map((row) => row), total)}</div>`;
+  else if (view === 'boundaries') body = `<div class="trace-view">${traceBoundaries(item, native, ev)}</div>`;
+  else if (view === 'coverage') body = `<div class="trace-view">${traceCoverage(item, rows, native, ev)}</div>`;
+  else {
+    const lanes = traceLanes(item, native, visible, total);
+    body = `<div class="trace-lanes">${lanes.map(traceLaneHtml).join('')}</div>`;
+  }
+  return `<div class="trace-panel" data-trace-view="${esc(view)}">${head}${sourceToggle}${view === 'hotspots' || view === 'boundaries' || view === 'coverage' ? '' : toolbar}${body}<div id="trace-detail" class="trace-detail" aria-live="polite">点击一条事件查看时间和指标。</div></div>`;
+}
+
+function syncTraceTabs() {
+  if (typeof document === 'undefined') return;
+  const view = state.traceView || 'overview';
+  document.querySelectorAll('#trace-view-tabs [data-trace-view]').forEach((button) => {
+    const active = button.dataset.traceView === view;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-selected', String(active));
+  });
+}
+
+function downloadTracePerfetto() {
+  const item = state.currentTraceItem;
+  const rows = state.currentTraceRows || [];
+  if (!item || !rows.length) return;
+  const request = String(item.request_id || 'request').replace(/[^A-Za-z0-9._-]+/g, '-');
+  const payload = {
+    displayTimeUnit: 'ms',
+    traceEvents: tracePerfettoEvents(rows, String(item.request_id || 'request')),
+    metadata: {
+      request_id: item.request_id || null,
+      scope: item.scope || null,
+      gateway_ms: Number.isFinite(item.gateway) ? item.gateway : null,
+      native_span_count: Array.isArray(item.native_trajectory?.spans) ? item.native_trajectory.spans.length : 0,
+      note: 'Chrome Trace Event Format (X). 不同来源时钟未经对齐时不能相加。',
+    },
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `trace-${request}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 function availableTraceCandidates(doc, localTrace) {
@@ -4056,6 +4297,7 @@ function renderRequestTraces(doc) {
     + candidates.map((item, index) => ({item, index})).filter(({item}) => item.scope === 'local').map(option).join('');
   picker.innerHTML = `<p class="trace-scope"><strong>筛选范围：</strong>${esc(cloudTraceRangeLabel(state.rangeDays, today, completeThrough))}</p><p class="data-freshness">${esc(note)}</p>` + table + (candidates.length ? `<label class="trace-select-label" for="trace-select">选择云侧请求 <select id="trace-select">${options}</select></label>` : '');
   result.innerHTML = traceHtml(candidates.find((item) => traceKey(item) === state.traceId));
+  syncTraceTabs();
 }
 
 $('request-traces').addEventListener('change', (event) => {
@@ -4067,9 +4309,21 @@ $('request-traces').addEventListener('change', (event) => {
   state.traceDisplay = 'native';
   state.traceFilter = 'all';
   $('trace-result').innerHTML = traceHtml(item);
+  syncTraceTabs();
 });
 
 $('request-traces').addEventListener('click', (event) => {
+  const view = event.target.closest('[data-trace-view]');
+  if (view) {
+    state.traceView = view.dataset.traceView;
+    $('trace-result').innerHTML = traceHtml(state.currentTraceItem);
+    syncTraceTabs();
+    return;
+  }
+  if (event.target.closest('[data-trace-perfetto]')) {
+    downloadTracePerfetto();
+    return;
+  }
   const select = event.target.closest('[data-cloud-select]');
   if (select) {
     const index = Number(select.dataset.cloudSelect);
@@ -4081,6 +4335,7 @@ $('request-traces').addEventListener('click', (event) => {
     state.traceFilter = 'all';
     $('trace-select').value = String(index);
     $('trace-result').innerHTML = traceHtml(item);
+    syncTraceTabs();
     $('trace-result').scrollIntoView({behavior:'smooth', block:'start'});
     return;
   }

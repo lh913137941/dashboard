@@ -218,3 +218,28 @@ The collector reads up to 30 calendar days of aggregate evidence available in th
 The production console default is `https://onlineswarm.openjiuwen.com:31472` (overridable with `ADX_BASE`). The inventory follows all `next_page_token` pages, and only a snapshot labelled `adx-jiuwen` may seed publication. `ADX_TOKEN` must be valid for the production console. A localhost-only diagnostic may load a separate local evidence file and never reaches GitHub Pages.
 
 The Kubernetes collector can also recover native traces for older gateways that lack an explicit trajectory link: it searches the selected workspace's native session databases for a unique root with the exact request ID. It skips this fallback when explicit links conflict, when any database is unreadable, or when more than 64 databases are present. It never infers a relationship from timestamps. Only final, bounded descendants and allowlisted labels are published; prompts, outputs, tool parameters and arbitrary tool names are not. The request selector covers the existing bounded slow-request sample, not every request. The native profile and the gateway-relative request/tool view use different origins and are displayed separately; nested and parallel spans must not be summed. A missing profile means no reliable association was available, not that no work occurred. The scheduled console collector cannot read the native stores; it retains a previously published profile only when the request ID is unique in both snapshots and its date, start and gateway duration still match. Retained profiles show their original collection time. New profiles still require the Kubernetes collector.
+
+## End-to-cloud request overview
+
+The production panel renders one request as source lanes instead of one shared
+axis. `鸿蒙端侧`, `ADX Gateway · 建连`, `ADX Gateway · 转发` and `用户沙箱`
+each own a clock; a lane without captured evidence says so and is never
+stretched onto another source's axis. The sandbox lane uses the native
+WorkSwarm root span and, when client evidence exists, is aligned to the
+client's send time.
+
+Optional evidence fields on a request (all milliseconds, none required):
+
+- `client_timeline.request_ms`, `.first_bee_ms`, `.final_reply_ms`: client-relative
+  timestamps; the lane draws the send and first Bee frames from them.
+- `client_timeline.observed_until_ms`: last observed client frame, used only to
+  bound the client axis when the final reply is missing.
+- `client_timeline.frames_received`, `.frames_expected`: result-frame coverage.
+- `client_timeline.clock_error_ms`: stated clock-error bound of the alignment.
+- `gateway_timeline.connect_ms`: connection interval, drawn on its own axis.
+- `gateway_timeline.uplink_start_ms`/`.uplink_duration_ms` and
+  `.downlink_start_ms`/`.downlink_duration_ms`: forwarding intervals.
+
+Absent fields render as `未采集`, `转发未采集` or `暂无定位数据`; they are never
+filled from the cloud request duration. `下载 Perfetto 轨迹` exports the rendered
+spans in Chrome Trace Event Format so the same evidence opens in Perfetto.

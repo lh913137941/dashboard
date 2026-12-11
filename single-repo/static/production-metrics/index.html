@@ -91,10 +91,20 @@
           <section id="analysis-slow" class="analysis-panel" role="tabpanel" aria-labelledby="analysis-tab-slow" hidden>
             <div id="analysis-slow-latency"></div>
             <div id="analysis-slow-summary"></div>
-            <section class="card" id="request-traces">
-              <div class="card-head"><h2>云侧慢请求轨迹</h2><span class="muted">云侧慢请求与超时请求 · 所选时间范围</span></div>
-              <div id="trace-picker"></div>
-              <div id="trace-result" aria-live="polite"></div>
+            <section id="request-traces" aria-label="端云请求总图">
+              <div class="trace-tabs-card" id="trace-view-tabs" role="tablist" aria-label="请求轨迹视图">
+                <button type="button" class="trace-tab active" data-trace-view="overview" role="tab" aria-selected="true">端云往返总图</button>
+                <button type="button" class="trace-tab" data-trace-view="waterfall" role="tab" aria-selected="false">请求瀑布图</button>
+                <button type="button" class="trace-tab" data-trace-view="flame" role="tab" aria-selected="false">时间火焰图</button>
+                <button type="button" class="trace-tab" data-trace-view="hotspots" role="tab" aria-selected="false">模型与工具热点</button>
+                <button type="button" class="trace-tab" data-trace-view="boundaries" role="tab" aria-selected="false">边界明细</button>
+                <button type="button" class="trace-tab" data-trace-view="coverage" role="tab" aria-selected="false">采集覆盖</button>
+                <button type="button" class="trace-tab trace-tab-action" data-trace-perfetto role="button">下载 Perfetto 轨迹</button>
+              </div>
+              <div class="trace-panel-card">
+                <div id="trace-result" aria-live="polite"></div>
+                <div id="trace-picker"></div>
+              </div>
             </section>
           </section>
           <section id="analysis-all" class="analysis-panel" role="tabpanel" aria-labelledby="analysis-tab-all" hidden>
