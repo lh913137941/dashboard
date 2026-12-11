@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {selectTraces, traceDay, startArchive, coverageText, detailPath, spanBar, reconciliationHtml, PAGE_SIZE} from '../single-repo/static/production-metrics/trajectory-archive.js';
+import {selectTraces, traceDay, startArchive, coverageText, detailPath, spanBar, archiveTimelineHtml, reconciliationHtml, PAGE_SIZE} from '../single-repo/static/production-metrics/trajectory-archive.js';
 
 test('archive dates use Shanghai boundaries and intersect global and manual filters', () => {
   const rows = ['2026-10-01T00:00:00Z', '2026-11-12T00:00:00Z', '2026-11-18T15:59:59Z',
@@ -181,4 +181,26 @@ test('cancelled requests show native cleanup after the stream has closed', () =>
   assert.match(html, /已关联 1/);
   assert.match(html, /取消后收尾 0.713 秒/);
   assert.match(html, /关联待确认 0/);
+});
+
+
+test('archive uses the same lane layout, point markers, and missing interval labels',()=>{
+ const spans=[
+  {label:'模型调用',kind:'model',lifecycle:'final',span_id:'a',start_ms:20,duration_ms:30},
+  {label:'记录点',kind:'event',lifecycle:'final',span_id:'b',start_ms:50,duration_ms:0},
+  {label:'<unsafe>',kind:'agent',lifecycle:'running',span_id:'c',start_ms:60,duration_ms:null},
+  {label:'越界',kind:'phase',lifecycle:'final',span_id:'d',start_ms:90,duration_ms:50},
+ ];
+ const html=archiveTimelineHtml(spans,100);
+ assert.match(html,/鸿蒙端侧/);
+ assert.match(html,/ADX Gateway · 转发/);
+ assert.match(html,/独立时间轴/);
+ assert.match(html,/left:20%;width:30%/);
+ assert.match(html,/archive-point/);
+ assert.match(html,/运行中 · 未确定结束时间/);
+ assert.match(html,/未提供可定位区间/);
+ assert.match(html,/&lt;unsafe&gt;/);
+ assert.doesNotMatch(html,/<unsafe>/);
+ assert.equal((html.match(/class="archive-bar/g)||[]).length,2);
+ assert.doesNotMatch(archiveTimelineHtml(spans,null),/class="archive-bar/);
 });

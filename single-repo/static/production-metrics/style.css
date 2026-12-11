@@ -2358,3 +2358,72 @@ h1 {
 .cloud-trace-day .table-wrap { max-height: none; overflow-x: auto; }
 
 .trace-empty { margin: 0; padding: 12px; color: #64748b; font-size: 12px; }
+
+
+/* End/cloud request overview: source lanes share a label column, never a clock
+   unless recorded offsets belong to the same source. Keep mobile axes readable. */
+.trace-lane-scroll { overflow: auto; max-height: 760px; border: 1px solid #dce3ed; border-radius: 8px; }
+.trace-lane-grid { min-width: 660px; border: 0; border-radius: 0; overflow: visible; color: var(--ink, #172b46); }
+.trace-lane-grid .trace-lane-header,
+.trace-lane-grid .trace-gap-row,
+.trace-lane-grid .trace-root-row,
+.trace-lane-grid .trace-event-row,
+.trace-lane-grid .archive-span-summary { display: grid; grid-template-columns: minmax(230px, 26%) minmax(0, 1fr); gap: 0; padding: 0; align-items: stretch; font-size: 12px; border: 0; border-bottom: 1px solid #dce3ed; }
+.trace-lane-grid .trace-lane-header { background: #eaf0f5; color: #203652; font-weight: 650; }
+.trace-lane-grid .trace-lane-header > span, .trace-lane-grid .trace-gap-row > span,
+.trace-lane-grid .trace-root-row > span:first-child, .trace-lane-grid .trace-event-name,
+.trace-lane-grid .archive-span-name { min-width: 0; padding: 7px 12px; overflow-wrap: anywhere; white-space: normal; }
+.trace-lane-grid .trace-lane-header > span:first-child { border-left: 4px solid #cb7c2a; }
+.trace-lane-grid .trace-lane-client > span:first-child { border-left-color: #38986d; }
+.trace-lane-grid .trace-lane-gateway > span:first-child { border-left-color: #3561d7; }
+.trace-lane-grid .trace-lane-header > span + span, .trace-lane-grid .trace-gap-row > span + span { border-left: 1px solid #dce3ed; }
+.trace-lane-grid small { font-size: 11px; color: #566a82; font-weight: 400; }
+.trace-lane-grid .trace-lane-header small { display: block; margin-top: 2px; }
+.trace-lane-grid .trace-clock-note { color: #566a82; font-weight: 400; }
+.trace-lane-grid .trace-gap-status { color: #9b5a24; }
+.trace-lane-grid .trace-gap-row { background: var(--panel, #fff); }
+.trace-lane-grid .trajectory-ticks { display: flex; align-items: center; gap: 0; color: #243d60; font-weight: 500; font-size: 11px; }
+.trace-lane-grid .trajectory-ticks span { display: inline; white-space: nowrap; }
+.trace-lane-grid .trace-root-row { background: #f7f9fc; }
+.trace-lane-grid .trace-root-row > span:first-child { color: #213e75; }
+.trace-lane-grid .trace-event-list { max-height: none; overflow: visible; }
+.trace-lane-grid .trace-event-row, .trace-lane-grid .archive-span-summary { min-height: 35px; background: var(--panel, #fff); color: var(--ink, #172b46); list-style: none; }
+.trace-lane-grid .trace-event-row:hover, .trace-lane-grid .trace-event-row.selected,
+.trace-lane-grid .archive-span-summary:hover { background: #f0f5ff; }
+.trace-lane-grid .trace-event-name, .trace-lane-grid .archive-span-name { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.trace-lane-grid .trace-event-name > span { overflow-wrap: anywhere; }
+.trace-lane-grid .trace-event-track, .trace-lane-grid .trace-root-track, .trace-lane-grid .archive-track {
+  min-width: 0; margin: 0 12px; align-self: center; height: 18px; border-radius: 0;
+  background: linear-gradient(to bottom, transparent calc(50% - .5px), #dce3ed calc(50% - .5px), #dce3ed calc(50% + .5px), transparent calc(50% + .5px)),
+    repeating-linear-gradient(to right, #dce3ed 0, #dce3ed 1px, transparent 1px, transparent 25%);
+  border-right: 1px solid #dce3ed;
+}
+.trace-lane-grid .trace-event-track::before, .trace-lane-grid .trace-root-track::before, .trace-lane-grid .archive-track::before { content: ''; position: absolute; left: -12px; top: -10px; bottom: -10px; border-left: 1px solid #dce3ed; pointer-events: none; }
+.trace-lane-grid .trace-bar, .trace-lane-grid .archive-bar { height: 12px; top: 3px; border-radius: 4px; }
+.trace-lane-grid .trace-total, .trace-lane-grid .trace-phase { background: #cb7c2a; }
+.trace-lane-grid .trace-model, .trace-lane-grid .trace-model-point { background: #8458e8; }
+.trace-lane-grid .trace-tool, .trace-lane-grid .trace-agent { background: #368ba5; }
+.trace-lane-grid .trace-event { background: #38986d; }
+.trace-lane-grid .trace-point, .trace-lane-grid .archive-point { width: 8px !important; min-width: 0; height: 8px; top: 50%; border-radius: 0; transform: translate(-50%, -50%) rotate(45deg); }
+.trace-lane-grid .trace-branch-summary, .trace-lane-grid .archive-span-summary { cursor: pointer; }
+.trace-lane-grid summary::-webkit-details-marker { display: none; }
+.trace-lane-grid .trace-branch-summary .trace-event-name > span::before,
+.trace-lane-grid .archive-span-summary .archive-span-name > span::before { content: '▸'; display: inline-block; width: 14px; color: #335b9c; }
+.trace-lane-grid .trace-branch[open] > .trace-branch-summary .trace-event-name > span::before,
+.trace-lane-grid .archive-span-row[open] > .archive-span-summary .archive-span-name > span::before { content: '▾'; }
+.trace-lane-grid .trace-branch-summary .trace-event-name > span { color: #244b9a; font-weight: 650; }
+.trace-lane-grid .trace-branch[hidden], .trace-lane-grid .trace-event-row[hidden] { display: none; }
+.trace-lane-grid .trace-detail { margin: 0; border-radius: 0; overflow-wrap: anywhere; }
+.trace-lane-grid .trace-detail[hidden] { display: none; }
+.trace-lane-grid .archive-span-detail { padding: 8px 12px 8px 28px; background: #f7f9fc; color: #475569; border-bottom: 1px solid #dce3ed; font-size: 12px; overflow-wrap: anywhere; }
+.trace-lane-grid .archive-missing-track { align-self: center; margin: 0 12px; color: #9b5a24; font-size: 12px; }
+.trajectory-legend .total-dot, .trajectory-legend .phase-dot { background: #cb7c2a; }
+.trajectory-legend .event-dot { background: #38986d; }
+.trajectory-legend .tool-dot { background: #368ba5; }
+@media (prefers-color-scheme: dark) {
+  .trace-lane-grid .trace-lane-header, .trace-lane-grid .trace-root-row, .trace-lane-grid .archive-span-detail { background: #263548; color: #e2e8f0; }
+  .trace-lane-grid .trace-lane-header small, .trace-lane-grid small, .trace-lane-grid .trace-clock-note, .trace-lane-grid .trajectory-ticks { color: #c2cddd; }
+  .trace-lane-grid .trace-root-row > span:first-child, .trace-lane-grid .trace-branch-summary .trace-event-name > span { color: #a8c8ff; }
+  .trace-lane-grid .trace-event-row:hover, .trace-lane-grid .trace-event-row.selected, .trace-lane-grid .archive-span-summary:hover { background: #30415b; }
+  .trace-lane-grid .trace-gap-status, .trace-lane-grid .archive-missing-track { color: #f0bd85; }
+}
