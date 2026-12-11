@@ -93,3 +93,25 @@ test('native read errors, unavailable records and conflicts are explained withou
  }
  assert.doesNotMatch(c.html({...item,native_trace_state:'<private>'}), /<private>/);
 });
+
+
+test('lane overview does not align absent client or ADX timestamps to the native clock',()=>{
+ const item={scope:'cloud',gateway:3000,native_trajectory:{duration_ms:2000,root_span_id:'a',spans:[
+  {span_id:'b',parent_span_id:'a',kind:'phase',label:'输入准备',start_ms:0,duration_ms:200},
+  {span_id:'c',parent_span_id:'b',kind:'model',label:'模型调用',start_ms:50,duration_ms:100},
+  {span_id:'d',parent_span_id:'a',kind:'event',label:'记录点',start_ms:1000,duration_ms:0}]}};
+ c.state.traceDisplay='native';c.state.traceFilter='all';
+ const html=c.html(item);
+ for(const label of ['端云请求总图','鸿蒙端侧','ADX Gateway · 建连','ADX Gateway · 转发','用户沙箱 · WorkSwarm','本记录未采集','独立时间轴']) assert.ok(html.includes(label));
+ assert.match(html,/class="trace-branch" open/);
+ assert.match(html,/left:2\.500%;width:5\.000%/);
+ assert.match(html,/trace-event trace-point/);
+ assert.doesNotMatch(html,/3000ms/);
+ assert.equal((html.split('用户沙箱 · WorkSwarm')[0].match(/class="trace-bar /g)||[]).length,0);
+ assert.equal(c.rows(item)[2].parent_span_id,'b');
+ c.state.traceFilter='models';
+ const filtered=c.html(item).split('class="trace-event-list"')[1];
+ assert.match(filtered,/模型调用/);
+ assert.doesNotMatch(filtered,/输入准备/);
+ c.state.traceFilter='all';
+});

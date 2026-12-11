@@ -83,9 +83,31 @@ export function spanBar(span, total) {
       || !Number.isFinite(span.duration_ms)) return '';
   const left = Math.max(0, Math.min(100, 100 * span.start_ms / total));
   const width = Math.max(0, Math.min(100 - left, 100 * span.duration_ms / total));
-  const colors = {phase:'#6476dc', agent:'#9b6bd2', model:'#d39a30', tool:'#35a798', event:'#8593a7'};
+  const colors = {phase:'#cb7c2a', agent:'#368ba5', model:'#8458e8', tool:'#368ba5', event:'#38986d'};
   const color = span.error ? '#cc5260' : colors[span.kind] || colors.event;
-  return `<span class="archive-track"><span class="archive-bar" style="left:${left}%;width:${width}%;background:${color}"></span></span>`;
+  return `<span class="archive-track"><span class="archive-bar${span.duration_ms === 0 ? ' archive-point' : ''}" style="left:${left}%;width:${width}%;background:${color}"></span></span>`;
+}
+
+function traceMissingLanes() {
+  const lane = (kind, title, labels) => `<div class="trace-lane-header trace-lane-${kind}"><span>${title}</span><span class="trace-clock-note">暂无可定位数据</span></div>${labels.map(label => `<div class="trace-gap-row"><span>${label}</span><span class="trace-gap-status">本记录未采集</span></div>`).join('')}`;
+  return lane('client', '鸿蒙端侧', ['端侧发出请求', '端侧收到首个 Bee 结果', '端侧最终回复开始可见'])
+    + lane('gateway', 'ADX Gateway · 建连', ['Gateway 建连'])
+    + lane('gateway', 'ADX Gateway · 转发', ['Gateway 入站转发', 'Gateway 回传最终答复']);
+}
+
+export function archiveTimelineHtml(spans, total) {
+  const clock = Number.isFinite(total) && total > 0;
+  const ticks = clock ? [0, .25, .5, .75, 1].map(f => `<span>${escape(duration(total * f))}</span>`).join('') : '<span class="trace-clock-note">根跨度时长未确定，暂无可绘制时间轴</span>';
+  const rows = spans.map(s => {
+    const pending = s.lifecycle === 'running';
+    const hasInterval = !pending && Number.isFinite(s.start_ms) && s.start_ms >= 0
+      && Number.isFinite(s.duration_ms) && s.duration_ms >= 0 && clock
+      && s.start_ms <= total && s.start_ms + s.duration_ms <= total + .0015;
+    const label = pending ? '待结束' : s.duration_ms === 0 ? '时间点' : duration(s.duration_ms);
+    const bar = hasInterval ? spanBar(s, total) : `<span class="archive-missing-track">${pending ? '运行中 · 未确定结束时间' : '未提供可定位区间'}</span>`;
+    return `<details class="archive-span-row"><summary class="archive-span-summary"><span class="archive-span-name"><span>${escape(s.label)}</span><small>${escape(label)} · ${escape(statusNames[s.lifecycle] || '未知')}${s.error ? ' · 错误' : ''}</small></span>${bar}</summary><div class="archive-span-detail">相对开始：${escape(duration(s.start_ms))} · 耗时：${escape(label)}<br>Span：<code>${escape(s.span_id)}</code> · 父 Span：<code>${escape(s.parent_span_id || '根跨度')}</code></div></details>`;
+  }).join('');
+  return `<div class="trace-lane-scroll" tabindex="0" aria-label="原生轨迹时间轴，可横向滚动"><div class="trajectory-table trace-lane-grid">${traceMissingLanes()}<div class="trajectory-columns trace-lane-header trace-lane-sandbox"><span>用户沙箱 · WorkSwarm <small>原生根跨度 · 独立时间轴</small></span><span class="trajectory-ticks">${ticks}</span></div>${rows || '<p class="trace-empty">本页未提供跨度明细。</p>'}</div></div>`;
 }
 
 export async function startArchive() {
@@ -126,7 +148,7 @@ export async function startArchive() {
       const data = await get(detailPath(entry.pages[part]));
       if (generation !== requestGeneration) return;
       if (data.key !== key) throw new Error('identity mismatch');
-      node('archive-detail').innerHTML = `<h3>原生轨迹 · ${escape(entry.request_id || entry.key.slice(0,16))}</h3><p class="muted">采集于 ${escape(formatTime(entry.observed_at))} · 一致性未经写入端确认 · ${escape(statusNames[entry.lifecycle] || '未知')}。保留历史跨度 ${entry.retained_spans || 0} 个。本页展示第 ${data.offset + 1}–${data.offset + data.spans.length} / ${data.total} 个跨度；跨度可能嵌套或并行，不能相加。运行中跨度的结束耗时尚未确定。</p><div class="table-wrap"><table class="history-table"><thead><tr><th>阶段</th><th>状态</th><th>相对开始</th><th>时间轴</th><th>耗时</th><th>跨度 / 父跨度</th></tr></thead><tbody>${data.spans.map(s => `<tr><td>${escape(s.label)}</td><td>${escape(statusNames[s.lifecycle] || '未知')}${s.error ? ' · 错误' : ''}</td><td>${escape(duration(s.start_ms))}</td><td>${spanBar(s, entry.duration_ms)}</td><td>${s.lifecycle === 'running' ? '待结束' : escape(duration(s.duration_ms))}</td><td><code>${escape(s.span_id)}</code><br><small>${escape(s.parent_span_id || '根跨度')}</small></td></tr>`).join('')}</tbody></table></div><div class="trajectory-toolbar"><button type="button" data-archive-part="${part - 1}" ${part === 0 ? 'disabled' : ''}>上一页跨度</button><button type="button" data-archive-part="${part + 1}" ${part + 1 >= entry.pages.length ? 'disabled' : ''}>下一页跨度</button></div>`;
+      node('archive-detail').innerHTML = `<h3>端云请求总图 · 原生轨迹 · ${escape(entry.request_id || entry.key.slice(0,16))}</h3><p class="muted">采集于 ${escape(formatTime(entry.observed_at))} · 一致性未经写入端确认 · ${escape(statusNames[entry.lifecycle] || '未知')}。保留历史跨度 ${entry.retained_spans || 0} 个。本页展示第 ${data.offset + 1}–${data.offset + data.spans.length} / ${data.total} 个跨度；跨度可能嵌套或并行，不能相加。运行中跨度的结束耗时尚未确定。端侧和 ADX 转发未随原生归档采集，不与根跨度强行对齐。</p>${archiveTimelineHtml(data.spans, entry.duration_ms)}<div class="trajectory-toolbar"><button type="button" data-archive-part="${part - 1}" ${part === 0 ? 'disabled' : ''}>上一页跨度</button><button type="button" data-archive-part="${part + 1}" ${part + 1 >= entry.pages.length ? 'disabled' : ''}>下一页跨度</button></div>`;
     } catch {
       if (generation === requestGeneration) node('archive-detail').textContent = '轨迹明细暂时读取失败，请稍后重试。';
     }
